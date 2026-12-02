@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/assistente.css">
+    <link rel="stylesheet" href="./css/desenho.css">
+    <link rel="stylesheet" href="./css/responsividade.css">
+    <link rel="stylesheet" href="./css/acessibilidade.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desirée Cardoso</title>
+    <link rel="icon" type="image/png" href="./img/Logotipo Circular Ateliê Digital.png">
+</head>
+
+<body>
+    <!-- CABEÇALHO -->
+<!-- CABEÇALHO -->
+
+<header id="Cabecalho">
+
+    <div id="Cabecalho-Conteudo">
+
+        <!-- Logo -->
+
+        <div id="Cabecalho-Icone">
+            <a class="icon" href="#Inicio">
+                <img src="./img/Logo Floral Verde com Pinceladas Coloridas.png"
+                     alt="Logo Desirée Cardoso">
+            </a>
+        </div>
+
+        <!-- Nome e slogan -->
+
+        <div id="Cabecalho-Texto">
+            <p id="Cabecalho-Texto-Nome">Desirée Cardoso</p>
+            <p id="Cabecalho-Texto-Subtitulo">Arte feita para sentir.</p>
+        </div>
+
+        <!-- Brilhos decorativos -->
+
+        <div class="Cabecalho-Decoracoes" aria-hidden="true">
+
+            <span class="Brilho Brilho-Amarelo Brilho-Pequeno"
+                  style="top: 0; left: 0; --brilho-tamanho: 22px;">
+                ✦
+            </span>
+
+            <span class="Brilho Brilho-Verde-Claro Brilho-Pequeno"
+                  style="bottom: 0; right: 0; --brilho-tamanho: 15px; --brilho-atraso: 1s;">
+                ✧
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Menu hambúrguer -->
+
+    <div id="Hamburguer">
+        <button id="Btn-Hamburguer"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <!-- Menu de navegação -->
+
+    <nav id="Menu">
+        <ul class="Menu-Botoes">
+
+            <li><a href="#Inicio">Início</a></li>
+
+            <li><a href="#Galeria">Portfólio</a></li>
+
+            <li><a href="#Sobre">Sobre</a></li>
+
+            <li><a href="#Feedbacks">Feedbacks</a></li>
+
+            <li><a href="#Encomenda">Encomendas</a></li>
+
+            <li><a href="#Contato">Contato</a></li>
+
+            <li id="Menu-Botoes-Encomenda">
+                <a href="#Encomenda">Pedir orçamento</a>
+            </li>
+
+        </ul>
+    </nav>
+
+</header>
+
+    <main>
+<!-- ================= ACESSIBILIDADE ================= -->
+
+<div class="acessibilidade-container">
+
+    <button type="button"
+            id="btn-acessibilidade"
+            aria-label="Abrir opções de acessibilidade"
+            aria-controls="menu-acessibilidade"
+            aria-expanded="false"
+            title="Acessibilidade">
+
+        <img src="./img/acessibilidade.png" alt="">
+
+    </button>
+
+    <section id="menu-acessibilidade"
+             class="oculto"
+             aria-labelledby="Acessibilidade-Titulo">
+
+        <!-- Cabeçalho do painel -->
+
+        <div class="Acessibilidade-Cabecalho">
+
+            <div class="Acessibilidade-Titulo">
+
+                <i class="bi bi-universal-access"
+                   aria-hidden="true"></i>
+
+                <h2 id="Acessibilidade-Titulo">
+                    Acessibilidade
+                </h2>
+
+                <button type="button"
+                        id="fechar-acessibilidade"
+                        aria-label="Fechar painel de acessibilidade">
+
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+
+                </button>
+
+            </div>
+
+            <p>Adapte o site às suas necessidades.</p>
+
+        </div>
+
+        <div class="Acessibilidade-Conteudo">
+
+            <!-- Tamanho do texto -->
+
+            <div class="Acessibilidade-Fonte">
+
+                <p>Tamanho do texto</p>
+
+                <div class="Acessibilidade-Fonte-Controles">
+
+                    <button type="button"
+                            id="diminuir-fonte"
+                            aria-label="Diminuir tamanho do texto">
+                        A−
+                    </button>
+
+                    <output id="porcentagem-fonte"
+                            aria-live="polite">
+                        100%
+                    </output>
+
+                    <button type="button"
+                            id="aumentar-fonte"
+                            aria-label="Aumentar tamanho do texto">
+                        A+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Opções de acessibilidade -->
+
+            <div class="Acessibilidade-Opcoes">
+
+                <button type="button"
+                        id="alto-contraste"
+                        aria-pressed="false">
+
+                    <i class="bi bi-circle-half" aria-hidden="true"></i>
+                    <span>Alto contraste</span>
+
+                </button>
+
+                <button type="button"
+                        id="leitura-voz"
+                        aria-pressed="false">
+
+                    <i class="bi bi-volume-up" aria-hidden="true"></i>
+                    <span>Leitura por apontamento</span>
+
+                </button>
+
+                <button type="button"
+                        id="fonte-legivel"
+                        aria-pressed="false">
+
+                    <i class="bi bi-fonts" aria-hidden="true"></i>
+                    <span>Fonte legível</span>
+
+                </button>
+
+                <button type="button"
+                        id="espacamento-texto"
+                        aria-pressed="false">
+
+                    <i class="bi bi-text-paragraph" aria-hidden="true"></i>
+                    <span>Espaçamento de texto</span>
+
+                </button>
+
+                <button type="button"
+                        id="pausar-animacoes"
+                        aria-pressed="false">
+
+                    <i class="bi bi-pause-circle" aria-hidden="true"></i>
+                    <span>Pausar animações</span>
+
+                </button>
+
+                <button type="button"
+                        id="modo-simplificado"
+                        aria-pressed="false">
+
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                    <span>Modo simplificado</span>
+
+                </button>
+
+                <button type="button"
+                id="cursor-ampliado"
+                aria-pressed="false">
+
+                <i class="bi bi-cursor" aria-hidden="true"></i>
+                <span>Cursor ampliado</span>
+
+                </button>
+
+                <button type="button"
+                id="destacar-interacoes"
+              aria-pressed="false">
+
+              <i class="bi bi-bounding-box" aria-hidden="true"></i>
+               <span>Destacar interações</span>
+
+                </button>
+
+            </div>
+
+            <p id="Acessibilidade-Mensagem"
+               role="status"></p>
+
+            <!-- Restaurar configurações -->
+
+            <button type="button" id="restaurar-acessibilidade">
+
+                <i class="bi bi-arrow-counterclockwise"
+                   aria-hidden="true"></i>
+
+                Restaurar configurações
+
+            </button>
+
+            <p class="Acessibilidade-Frase">
+
+                <i class="bi bi-heart-fill" aria-hidden="true"></i>
+
+                Um espaço de arte para todos.
+
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<div id="Fundo-Artistico">   
+
+<!-- INÍCIO -->
+
+<section id="Inicio">
+
+    <div id="Inicio-Texto" class="Prancheta">
+
+        <span class="Prancheta-Fundo" aria-hidden="true"></span>
+        <span class="Fita" aria-hidden="true"></span>
+
+        <!-- DECORAÇÕES DA TELA INICIAL -->
+
+        <div class="Inicio-Decoracoes" aria-hidden="true">
+
+            <!-- POST-IT -->
+
+            <div class="Inicio-Postit">
+                Tudo começa<br>
+                com uma ideia!
+                <span>♡</span>
+            </div>
+
+            <!-- CARIMBO ARTÍSTICO -->
+
+        <div class="Inicio-Carimbo">
+            <span>ARTE FEITA</span>
+            <strong>✦</strong>
+            <span>PARA SENTIR</span>
+        </div>
+
+            <!-- PALETA CRIATIVA -->
+
+            <div class="Inicio-Cartela">
+
+                <div class="Cartela-Cores">
+                    <span style="background: #C8DEBB;"></span>
+                    <span style="background: #176B47;"></span>
+                    <span style="background: #104735;"></span>
+                    <span style="background: #F5C84C;"></span>
+                    <span style="background: #B591DB;"></span>
+                    <span style="background: #EC4899;"></span>
+                    <span style="background: #59B9DF;"></span>
+                    <span style="background: #F5A16C;"></span>
+                </div>
+
+                <small>Paleta criativa</small>
+
+            </div>
+
+            <!-- PALETA DE TINTAS -->
+
+            <img class="Inicio-Paleta"
+                src="./img/paleta-tinta.png"
+                alt="">
+
+            <!-- ÍCONE DE LÁPIS -->
+
+            <i class="bi bi-pencil Inicio-Lapis"></i>
+
+            <!-- RABISCO DECORATIVO EM SVG -->
+
+            <svg class="Inicio-Rabisco" viewBox="0 0 120 80">
+
+                <path d="M5 45 C30 5 85 5 70 35
+                        C55 65 25 25 65 25
+                        Q100 25 110 65
+                        M94 55 L110 65 L115 47"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-dasharray="5 5"/>
+
+            </svg>
+
+            <!-- CORAÇÃO DECORATIVO EM SVG -->
+
+            <svg class="Inicio-Coracao" viewBox="0 0 100 100">
+
+                <path d="M50 82 C38 70 5 48 16 29
+                        C26 10 46 22 50 36
+                        C65 9 90 22 88 42
+                        C85 60 64 77 50 82Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    stroke-linecap="round"/>
+
+            </svg>
+
+            <!-- BRILHOS REUTILIZÁVEIS -->
+
+            <span class="Brilho Brilho-Lilas Brilho-Medio"
+                style="top:-35px; right:15%;">✦</span>
+
+            <span class="Brilho Brilho-Amarelo Brilho-Pequeno"
+                style="top:15%; left:-25px;">✧</span>
+
+            <span class="Brilho Brilho-Verde Brilho-Medio"
+          style="bottom:-65px; left:72%;">✦</span>
+
+            <span class="Brilho Brilho-Rosa Brilho-Pequeno"
+                style="bottom:15%; right:-25px;">✧</span>
+
+            <span class="Brilho Brilho-Azul Brilho-Pequeno"
+                style="top:-25px; left:30%;">✦</span>
+
+            <span class="Brilho Brilho-Laranja Brilho-Pequeno"
+                style="bottom:-30px; right:30%;">✦</span>
+
+        </div>
+
+        <!-- ETIQUETA ACIMA DO TÍTULO -->
+
+        <small class="Inicio-Etiqueta">
+
+        </small>
+
+        <h1>Sua ideia transformada em <strong>arte.</strong></h1>
+
+        <p class="Inicio-Descricao">
+            Encontre pinturas, ilustrações e peças artesanais criadas especialmente para dar vida às suas ideias.
+        </p>
+
+        <div class="Inicio-Botoes">
+
+            <a href="#Encomenda" class="Inicio-Botao">
+                Solicitar orçamento →
+            </a>
+
+            <a href="#Galeria" class="Inicio-Botao Inicio-Botao-Secundario">
+                Explorar portfólio
+            </a>
+
+        </div>
+
+    </div>
+
+    <div id="Inicio-Imagem">
+
+     <div class="Hero-Galeria">
+
+    <!-- PRIMEIRA COLUNA -->
+
+    <div class="Hero-Coluna Hero-Coluna-Subindo">
+
+        <div class="Hero-Trilha">
+
+            <a href="#Galeria" class="Hero-Polaroid" data-hero-filtro="pinturas">
+                <img src="./img/Iemanja.jpeg" alt="Pintura artística">
+                <span>Pinturas</span>
+            </a>
+
+            <a href="#Galeria" class="Hero-Polaroid" data-hero-filtro="ilustracoes">
+                <img src="./img/OculosAmarelo.jpeg" alt="Ilustração digital">
+                <span>Ilustrações digitais</span>
+            </a>
+
+            <a href="#Galeria" class="Hero-Polaroid" data-hero-filtro="artesanato">
+                <img src="./img/CanequinhasFrente.jpeg" alt="Canecas personalizadas">
+                <span>Criações manuais</span>
+            </a>
+
+            <a href="#Galeria" class="Hero-Polaroid" data-hero-filtro="artesanato">
+                <img src="./img/RomaoFrente.jpeg" alt="Modelagem artística">
+                <span>Modelagem artística</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- SEGUNDA COLUNA -->
+
+    <div class="Hero-Coluna Hero-Coluna-Descendo">
+
+        <div class="Hero-Trilha">
+
+            <a href="#Galeria" class="Hero-Polaroid" data-hero-filtro="ilustracoes">
+                <img src="./img/Ruiva.jpeg" alt="Ilustração digital">
+                <span>Ilustrações digitais</span>
+            </a>
+
+            <a href="#Galeria" class="Hero-Polaroid" data-hero-filtro="pinturas">
+                <img src="./img/menina e cachorro.jpeg" alt="Pintura personalizada">
+                <span>Pinturas personalizadas</span>
+            </a>
+
+            <a href="#Galeria" class="Hero-Polaroid" data-hero-filtro="artesanato">
+                <img src="./img/Sapão.jpeg" alt="Pintura sobre vidro">
+                <span>Pintura sobre vidro</span>
+            </a>
+
+            <a href="#Galeria" class="Hero-Polaroid" data-hero-filtro="design">
+                <img src="./img/Arte para Estampa.jpeg" alt="Design de estampa">
+                <span>Estampas e design</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<button type="button" id="Hero-Pausar" aria-label="Pausar animação">
+    <i class="bi bi-pause-fill" aria-hidden="true"></i>
+</button>
+
+<!-- BRILHOS COLORIDOS -->
+
+<span class="Brilho Brilho-Rosa Brilho-Grande" style="top:24%; left:0; --brilho-tamanho:42px; --brilho-duracao:5.5s" aria-hidden="true">✦</span>
+
+<span class="Brilho Brilho-Amarelo Brilho-Grande" style="top:8%; right:0; --brilho-tamanho:48px; --brilho-atraso:.5s; --brilho-duracao:6.5s" aria-hidden="true">✦</span>
+
+<span class="Brilho Brilho-Lilas Brilho-Medio" style="bottom:15%; left:2%; --brilho-tamanho:35px; --brilho-atraso:1s; --brilho-duracao:4s" aria-hidden="true">✦</span>
+
+<span class="Brilho Brilho-Verde Brilho-Grande" style="bottom:5%; right:8%; --brilho-tamanho:38px; --brilho-atraso:1.5s" aria-hidden="true">✦</span>
+
+<span class="Brilho Brilho-Azul Brilho-Medio" style="top:48%; right:-1%; --brilho-atraso:.8s; --brilho-duracao:6.5s" aria-hidden="true">✦</span>
+
+<span class="Brilho Brilho-Rosa Brilho-Pequeno" style="top:52%; left:48%; --brilho-atraso:1.2s; --brilho-duracao:4s" aria-hidden="true">✧</span>
+
+<span class="Brilho Brilho-Amarelo Brilho-Pequeno" style="top:5%; left:12%; --brilho-tamanho:25px; --brilho-atraso:1.8s" aria-hidden="true">✧</span>
+
+<span class="Brilho Brilho-Laranja Brilho-Pequeno" style="top:35%; left:48%; --brilho-tamanho:18px; --brilho-atraso:.3s" aria-hidden="true">✦</span>
+
+<span class="Brilho Brilho-Azul Brilho-Pequeno" style="top:12%; left:3%; --brilho-tamanho:20px; --brilho-atraso:1.4s" aria-hidden="true">✧</span>
+
+<span class="Brilho Brilho-Verde-Claro Brilho-Pequeno" style="bottom:20%; right:3%; --brilho-tamanho:17px; --brilho-atraso:2s" aria-hidden="true">✦</span>
+
+<span class="Brilho Brilho-Lilas Brilho-Pequeno" style="bottom:5%; left:25%; --brilho-atraso:.7s" aria-hidden="true">✧</span>
+
+    </div> <!-- Inicio-Imagem -->
+</section>
+        
+ <section id="Galeria">
+    <article>
+        <small>Seleção de trabalhos</small>
+        <h2>Meu universo em <strong>cores</strong></h2>
+        <p>Explore as diferentes formas, materiais e ideias que fazem parte do meu processo criativo.</p>
+    </article>
+
+    <article id="Galeria-Menu">
+
+        <!-- MENU DE CATEGORIAS -->
+
+        <ul>
+            <li data-filtro="todas" class="ativo">Todas</li>
+            <li data-filtro="pinturas">Pinturas</li>
+            <li data-filtro="desenhos">Desenhos</li>
+            <li data-filtro="artesanato">Artesanato e Criações Manuais</li>
+            <li data-filtro="ilustracoes">Ilustrações Digitais</li>
+            <li data-filtro="design">Estampas e Design</li>
+        </ul>
+
+        <!-- PINTURAS -->
+
+        <div id="Pinturas" data-categoria="pinturas">
+
+            <div data-descricao="Pintura inspirada no universo de Hollow Knight, retratando Hornet e o Cavaleiro em um cenário noturno, marcado por uma atmosfera misteriosa e melancólica.">
+            <img src="./img/pintura-HollowKnight.jpeg"
+                alt="Pintura de Hornet e do Cavaleiro de Hollow Knight">
+            <figcaption>Encontro em Hallownest</figcaption>
+            <p>Pintura</p>
+
+            </div>
+
+            <div data-descricao="Uma menina passeia de bicicleta acompanhada de seu cachorro, retratando a simplicidade e o encanto dos pequenos momentos da vida.">
+                <img src="./img/menina e cachorro.jpeg" alt="Menina na bicicleta com cachorro na cesta">
+                <figcaption>Pequenas Aventuras</figcaption>
+                <p>Pintura</p>
+            </div>
+
+            <div data-descricao="Uma composição artística que explora a imagem refletida e convida a diferentes interpretações sobre aquilo que vemos.">
+                <img src="./img/FotoEspelho.jpeg" alt="Reflexo">
+                <figcaption>Além do Reflexo</figcaption>
+                <p>Pintura</p>
+            </div>
+
+            <div data-descricao="Uma pintura que explora o mistério e a expressividade da figura mascarada, trazendo a máscara como elemento central da composição.">
+                <img src="./img/Mascara.jpeg" alt="Mascarada">
+                <figcaption>Por Trás da Máscara</figcaption>
+                <p>Pintura</p>
+            </div>
+
+            <div data-descricao="Representação de um rato com pelagem preta e branca, destacando o contraste entre as cores e as características do animal.">
+                <img src="./img/RMisto.jpeg" alt="Rato preto e branco">
+                <figcaption>Entre Preto e Branco</figcaption>
+                <p>Pintura</p>
+            </div>
+
+            <div data-descricao="Pintura personalizada desenvolvida para um comércio de bebidas, inspirada nos personagens de Os Simpsons e no universo divertido da série.">
+                <img src="./img/Pintura Simpsons.jpeg" alt="Pintura para comércio de bebidas com personagens dos Simpsons">
+                <figcaption>Um Brinde em Springfield</figcaption>
+                <p>Pintura personalizada</p>
+            </div>
+
+            <div data-descricao="Uma representação delicada de dois ratos abraçados, explorando o carinho, a proximidade e a conexão entre os animais.">
+                <img src="./img/RAbraço.jpeg" alt="Ratos abraçados">
+                <figcaption>Laços de Afeto</figcaption>
+                <p>Pintura</p>
+            </div>
+
+            <div data-descricao="Uma composição marcada pelo caos e pela intensidade de uma casa em chamas, trazendo uma atmosfera dramática à pintura.">
+                <img src="./img/CasaFogo.jpeg" alt="Casa caótica pegando fogo">
+                <figcaption>Morada do Caos</figcaption>
+                <p>Pintura</p>
+            </div>
+
+            <div data-descricao="Representação artística de Mãe Oxum, orixá associada às águas doces, às cachoeiras, ao amor e à beleza nas tradições religiosas de matriz africana.">
+                <img src="./img/Iemanja.jpeg" alt="Representação artística de Mãe Oxum">
+                <figcaption>Mãe Oxum</figcaption>
+                <p>Pintura</p>
+            </div>
+
+            <div data-descricao="Uma composição que reúne um casal e um porquinho de pelúcia deles, explorando a relação de carinho e proximidade.">
+                <img src="./img/PorquinhoMulheres.jpeg" alt="Pessoas e porquinho">
+                <figcaption>Encontro de Afetos</figcaption>
+                <p>Pintura</p>
+            </div>
+
+            <div data-descricao="Uma pintura que reúne dois ratos com características distintas, valorizando suas particularidades em uma mesma composição.">
+                <img src="./img/RBrancoMisto.jpeg" alt="Dois ratos">
+                <figcaption>Dois Mundos</figcaption>
+                <p>Pintura</p>
+            </div>
+         </div>   
+
+        <!-- ILUSTRAÇÕES DIGITAIS -->
+
+        <div id="Artes-Digitais" data-categoria="ilustracoes">
+
+            <div data-descricao="Retrato desenvolvido digitalmente como uma criação personalizada, valorizando a identidade e as características da pessoa representada.">
+                <img src="./img/Arte Personalizada.jpeg" alt="Mulher com colar">
+                <figcaption>Retrato Personalizado</figcaption>
+                <p>Ilustração digital personalizada</p>
+            </div>
+
+            <div data-descricao="Uma ilustração divertida de um porquinho-da-índia realizando o movimento conhecido como dab, combinando humor e criatividade.">
+                <img src="./img/Porquinho-da-índia dabbing.png" alt="Porquinho-da-índia fazendo dabbing">
+                <figcaption>Porquinho no Estilo</figcaption>
+                <p>Ilustração digital</p>
+            </div>
+
+            <div data-descricao="Ilustração personalizada para o universo dos jogos de RPG, dando forma visual à criatividade e à construção de personagens.">
+                <img src="./img/Arte para RPG.jpeg" alt="Arte digital personalizada para RPG">
+                <figcaption>Além da Imaginação</figcaption>
+                <p>Ilustração digital para RPG</p>
+            </div>
+
+            <div data-descricao="Retrato feminino desenvolvido digitalmente, destacando a expressão da personagem e os acessórios que compõem sua identidade visual.">
+                <img src="./img/Colar.jpeg" alt="Mulher com colar">
+                <figcaption>Entre Traços e Encantos</figcaption>
+                <p>Ilustração digital</p>
+            </div>
+
+            <div data-descricao="Uma ilustração que utiliza a figura mascarada como elemento de mistério, explorando a identidade e a construção visual do personagem.">
+                <img src="./img/Mascarado.jpeg" alt="Personagem mascarado">
+                <figcaption>Identidade Oculta</figcaption>
+                <p>Ilustração digital</p>
+            </div>
+
+            <div data-descricao="Retrato feminino que tem os óculos amarelos como elemento de destaque, trazendo personalidade e expressão à composição.">
+                <img src="./img/OculosAmarelo.jpeg" alt="Mulher com óculos amarelos">
+                <figcaption>Olhar Solar</figcaption>
+                <p>Ilustração digital</p>
+            </div>
+
+            <div data-descricao="Ilustração de uma personagem ruiva, valorizando os tons quentes dos cabelos e a expressividade do retrato.">
+                <img src="./img/Ruiva.jpeg" alt="Mulher ruiva">
+                <figcaption>Tons de Fogo</figcaption>
+                <p>Ilustração digital</p>
+            </div>
+
+            <div data-descricao="Retrato digital que utiliza uma piscadela como elemento de expressão, transmitindo espontaneidade e personalidade.">
+                <img src="./img/Piscadinha.jpeg" alt="Mulher piscando">
+                <figcaption>Cumplicidade</figcaption>
+                <p>Ilustração digital</p>
+            </div>
+
+            <div data-descricao="Uma composição que combina o retrato feminino com símbolos de sorrisos, explorando diferentes possibilidades de expressão visual.">
+                <img src="./img/Smile.jpeg" alt="Mulher com símbolos de sorrisos no rosto">
+                <figcaption>Entre Sorrisos</figcaption>
+                <p>Ilustração digital</p>
+            </div>
+
+        </div>
+
+            <!-- ARTESANATO E CRIAÇÕES MANUAIS -->
+
+            <div id="Feitos-mão" data-categoria="artesanato">
+
+                <div data-imagens="./img/blasphemous.jpeg"
+                    data-descricao="Máscara confeccionada artesanalmente, inspirada no universo do jogo Blasphemous, trazendo elementos de sua estética para uma criação física."
+                    data-midias="./img/blasphemous.jpeg, ./img/blasphemous-frente.jpeg">
+
+                    <img src="./img/blasphemous.jpeg" alt="Máscara feita à mão">
+
+                    <figcaption>Máscara de Blasphemous</figcaption>
+
+                    <p>Criação artesanal</p>
+
+                </div>
+
+                <div data-imagens="./img/CanequinhasFrente.jpeg"
+                    data-descricao="Personalização de canecas através da pintura à mão, inspirada nos personagens clássicos da Pantera Cor-de-Rosa."
+                    data-midias="./img/CanequinhasFrente.jpeg, ./img/CanecasCostas.jpeg, ./videos/video-caneca1.mp4, ./videos/video-caneca2.mp4">
+
+                    <img src="./img/CanequinhasFrente.jpeg" alt="Canecas pintadas à mão">
+
+                    <figcaption>Nostalgia em Cor-de-Rosa</figcaption>
+
+                    <p>Pintura artesanal em canecas</p>
+
+                </div>
+
+                <div data-imagens="./img/RomaoFrente.jpeg"
+                    data-descricao="Peça desenvolvida artesanalmente por meio da modelagem e da pintura, explorando formas, volumes e detalhes em uma criação tridimensional, recebeu o nome de Romão."
+                    data-midias="./img/RomaoFrente.jpeg, ./img/RomaoAurudoDeLadinho.jpeg">
+
+                    <img src="./img/RomaoFrente.jpeg" alt="Escultura feita à mão">
+
+                    <figcaption>Formas e Expressões - Romão</figcaption>
+
+                    <p>Modelagem artística</p>
+
+                </div>
+
+                <div data-descricao="Representação artística de um sapo por meio da pintura sobre vidro, explorando uma superfície diferente dos suportes tradicionais.">
+
+                    <img src="./img/Sapão.jpeg" alt="Pintura de sapo no vidro">
+
+                    <figcaption>Encanto Anfíbio</figcaption>
+
+                    <p>Pintura sobre vidro</p>
+
+                </div>
+
+            </div>
+
+        <!-- DESENHOS TRADICIONAIS -->
+
+        <div id="Desenhos" data-categoria="desenhos">
+
+            <div data-descricao="Desenho de um astronauta que explora a temática espacial e o fascínio humano pelo universo e pelo desconhecido.">
+                <img src="./img/img.desenhos/astronauta.jpeg" alt="Desenho de astronauta">
+                <figcaption>Além das Estrelas</figcaption>
+                <p>Desenho tradicional</p>
+            </div>
+
+            <div data-descricao="Quando a morte encontra a vida, o contraste entre a caveira sombria e as cores vibrantes das flores e dos cogumelos simboliza a coexistência entre a vida e a morte.">
+                <img src="./img/img.desenhos/caveira com flores.jpeg" alt="Caveira com flores">
+                <figcaption>Florescer do Fim</figcaption>
+                <p>Desenho tradicional</p>
+            </div>
+
+            <div data-descricao="Representação artística de uma caveira, explorando suas formas e características anatômicas através do desenho.">
+                <img src="./img/img.desenhos/caveira.jpeg" alt="Desenho de caveira">
+                <figcaption>Vestígios</figcaption>
+                <p>Desenho tradicional</p>
+            </div>
+
+            <div data-descricao="Uma representação irônica do amor, comparado à gasolina da vida: custa caro, acaba rápido e pode ser substituído pelo álcool. A obra combina humor ácido e uma estética sombria.">
+                <img src="./img/img.desenhos/esqueleto.jpeg" alt="Desenho de esqueleto">
+                <figcaption>A Gasolina da Vida</figcaption>
+                <p>Desenho tradicional</p>
+            </div>
+
+            <div data-descricao="Desenho inspirado no universo do jogo Cult of the Lamb, reinterpretando elementos de sua identidade visual através da arte tradicional.">
+                <img src="./img/img.desenhos/jogo.jpeg" alt="Desenho inspirado no jogo Cult of the Lamb">
+                <figcaption>Cult of the Lamb</figcaption>
+                <p>Desenho tradicional</p>
+            </div>
+
+            <div data-descricao="Representação da figura feminina em traje de banho, explorando as formas, os contornos e a expressão corporal através do desenho.">
+                <img src="./img/img.desenhos/mulher de maio.jpeg" alt="Desenho de mulher de maiô">
+                <figcaption>Essência de Verão</figcaption>
+                <p>Desenho tradicional</p>
+            </div>
+
+            <div data-descricao="Até onde somos capazes de ir para alcançar nossos objetivos? A obra propõe uma reflexão sobre a ambição humana, simbolizando a vitória através de uma coroa formada pelos crânios daqueles que foram ultrapassados.">
+                <img src="./img/img.desenhos/mulher e caveira.jpeg" alt="Mulher com caveira na cabeça">
+                <figcaption>O Preço da Vitória</figcaption>
+                <p>Desenho tradicional</p>
+            </div>
+
+            <div data-descricao="Representação de um pato utilizando a técnica do pontilhismo, na qual pequenos pontos são utilizados para construir formas, texturas e tonalidades.">
+                <img src="./img/img.desenhos/pato pontilhismo.jpeg" alt="Desenho de pato em pontilhismo">
+                <figcaption>Entre Pontos e Penas</figcaption>
+                <p>Desenho em pontilhismo</p>
+            </div>
+
+            <div data-descricao="Retrato de uma pessoa idosa, valorizando as características faciais e as marcas que o passar do tempo imprime na expressão humana.">
+                <img src="./img/img.desenhos/idoso.jpeg" alt="Retrato de um idoso">
+                <figcaption>Marcas do Tempo</figcaption>
+                <p>Desenho tradicional</p>
+            </div>
+
+            <div data-descricao="Desenho de um jovem jogador de basquete, trazendo o universo esportivo para a representação artística.">
+                <img src="./img/img.desenhos/Menino Basquete.jpeg" alt="Menino jogador de basquete">
+                <figcaption>Além da Quadra</figcaption>
+                <p>Desenho tradicional</p>
+            </div>
+
+        </div>
+
+        <!-- ESTAMPAS E DESIGN -->
+
+        <div id="Desing" data-categoria="design">
+
+            <div data-descricao="Criação de uma arte digital personalizada para a estampa de uma camiseta de terceiro ano, desenvolvida para representar a identidade visual da turma."
+            data-midias="./img/Arte para Estampa.jpeg, ./img/estampa-digital.jpeg">
+            
+                <img src="./img/Arte para Estampa.jpeg" alt="Arte para estampa de camiseta do terceiro ano">
+                <figcaption>Terceirão — Identidade Visual</figcaption>
+                <p>Design de estampa personalizada</p>
+            </div>
+
+        </div>
+
+    </article>
+
+            </div>
+    </article>
+
+    <!-- PAGINAÇÃO DO PORTFÓLIO -->
+
+<!-- PAGINAÇÃO DO PORTFÓLIO -->
+
+<div id="Galeria-Paginacao" hidden>
+
+    <p id="Galeria-Contador" aria-live="polite"></p>
+
+    <div class="Galeria-Progresso" aria-hidden="true">
+        <span id="Galeria-Progresso-Barra"></span>
+    </div>
+
+    <!-- VER MAIS OBRAS -->
+
+    <button type="button" id="Galeria-VerMais"
+            aria-controls="Galeria-Menu">
+        Ver mais obras
+        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+    </button>
+
+    <!-- VER TODAS AS OBRAS -->
+
+    <button type="button" id="Galeria-VerTodas"
+            aria-controls="Galeria-Menu" hidden>
+        Ver todas as obras
+    </button>
+
+    <!-- VER MENOS OBRAS -->
+
+    <button type="button" id="Galeria-VerMenos"
+            aria-controls="Galeria-Menu" hidden>
+        Ver menos obras
+        <i class="bi bi-chevron-up" aria-hidden="true"></i>
+    </button>
+
+</div>
+
+    </section>
+
+</section>
+<!-- SOBRE A ARTISTA -->
+<section id="Sobre">
+<div id="Sobre-Imagem">
+
+    <!-- Carrossel de fotografias -->
+
+    <div id="Sobre-Carrossel">
+
+        <div id="Sobre-Trilha">
+
+            <img src="./img/Desiree.jpeg"
+                alt="Retrato de Desirée Cardoso">
+
+            <img src="./img/imagensdesi/desicanetinhas.jpeg"
+                alt="Desirée na infância com seu caderno e materiais de desenho"
+                aria-hidden="true">
+
+            <img src="./img/imagensdesi/desi.jpeg"
+                alt="Retrato de Desirée"
+                aria-hidden="true">
+
+            <img src="./img/imagensdesi/desidefone.jpeg"
+                alt="Desirée desenhando em seu caderno enquanto usa fones de ouvido"
+                aria-hidden="true">
+
+            <img src="./img/imagensdesi/desipintando.jpeg"
+                alt="Desirée desenhando na parede"
+                aria-hidden="true">
+
+            <img src="./img/imagensdesi/desitinta.jpeg"
+                alt="Desirée explorando a pintura"
+                aria-hidden="true">
+
+            <img src="./img/imagensdesi/desidesenhando.jpeg"
+                alt="Desirée desenhando em uma sala de aula"
+                aria-hidden="true">
+
+        </div>
+
+    </div>
+
+    <!-- Etiqueta da fotografia -->
+
+    <span>ARTE • AFETO • EXPRESSÃO</span>
+
+    <!-- Botão de pausa -->
+
+    <button type="button"
+            id="Sobre-Pausar"
+            aria-label="Pausar carrossel de fotografias"
+            title="Pausar fotografias">
+
+        <i class="bi bi-pause-fill" aria-hidden="true"></i>
+
+    </button>
+
+</div>
+            <div id="Sobre-Textos" class="Prancheta">
+                <span class="Prancheta-Fundo" aria-hidden="true"></span>
+                <span class="Fita" aria-hidden="true"></span>
+
+                <!-- Decorações artísticas da biografia -->
+
+                <div class="Sobre-Decoracoes" aria-hidden="true">
+
+                    <span class="Brilho Brilho-Amarelo Brilho-Grande Sobre-Brilho-1">
+                        ✦
+                    </span>
+
+                    <span class="Brilho Brilho-Lilas Brilho-Pequeno Sobre-Brilho-2">
+                        ✧
+                    </span>
+
+                    <span class="Brilho Brilho-Rosa Brilho-Medio Sobre-Brilho-3">
+                        ✦
+                    </span>
+
+                    <span class="Brilho Brilho-Verde Brilho-Pequeno Sobre-Brilho-4">
+                        ✧
+                    </span>
+
+                    <span class="Brilho Brilho-Azul Brilho-Medio Sobre-Brilho-5">
+                        ✦
+                    </span>
+
+                    <svg class="Sobre-Seta"
+                        viewBox="0 0 150 100"
+                        aria-hidden="true">
+
+                        <path d="M135 15 Q45 5 20 80" />
+
+                        <path class="Sobre-Seta-Ponta"
+                            d="M15 64 L20 80 L35 71" />
+
+                    </svg>
+
+                    <i class="bi bi-heart Sobre-Coracao"></i>
+
+                </div>
+                <small>POR TRÁS DAS CORES</small>
+                <h2>Conheça a <strong>artista</strong></h2>
+                <div id="Sobre-Biografia">
+                    <p class="Sobre-Saudacao">Oii, oii! Sou a Desirée.</p>
+                    <p>Eu descobri que gostava de arte numa sala de aula, desenhando uma colega com canetinhas. Foi um elogio simples que me fez notar o quanto era bom criar algo que alegrasse outra pessoa.</p>
+                    <p>Depois, quando soube que meu avô também tinha esse talento, passei a ver a arte como algo que ficou dele em mim. Com o tempo, o desenho virou pintura, escultura, colagem... mas a vontade por trás disso nunca mudou: continuo sendo aquela criança sonhadora e criativa, que quer alegrar os outros através da arte.</p>
+                </div>
+                <p id="Sobre-Assinatura">Desirée Cardoso</p>
+                <img src="./img/paleta-tinta.png"
+     class="Sobre-Paleta"
+     alt="">
+            </div>
+        </section>
+
+        <!-- ==========================================
+                  FEEDBACKS
+========================================== -->
+
+<section id="Feedbacks">
+
+    <article class="Feedbacks-Apresentacao">
+
+        <small>Carinho em palavras</small>
+
+        <h2>Arte que <strong>encanta</strong></h2>
+
+        <p>
+            Histórias reais de quem confiou em mim
+            para transformar suas ideias em arte.
+        </p>
+
+    </article>
+
+    <div id="Feedbacks-Cards">
+
+        <!-- FEEDBACK 01 - SIMPSONS -->
+
+        <article class="Feedback-Card">
+
+            <span class="Fita" aria-hidden="true"></span>
+
+            <div class="Feedback-Obra">
+
+                <img src="./img/Pintura Simpsons.jpeg"
+                     alt="Um Brinde em Springfield"
+                     loading="lazy">
+
+                <div>
+                    <h3>Um Brinde em Springfield</h3>
+                    <p>Pintura personalizada</p>
+                </div>
+
+            </div>
+
+            <i class="bi bi-quote Feedback-Aspas"
+               aria-hidden="true"></i>
+
+            <blockquote>
+                Gostei muito, tenho uma loja de bebidas
+                e a marca dela é o Moe de Simpsons,
+                esse sou eu com ele.
+            </blockquote>
+
+            <div class="Feedback-Cliente">
+
+                <div class="Feedback-Avatar" aria-hidden="true">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <!-- INSERIR NOME DO CLIENTE -->
+                    <h3>Volnei Xavier</h3>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- FEEDBACK 02 - MORADA DO CAOS -->
+
+        <article class="Feedback-Card">
+
+            <span class="Fita" aria-hidden="true"></span>
+
+            <div class="Feedback-Obra">
+
+                <img src="./img/CasaFogo.jpeg"
+                     alt="Morada do Caos"
+                     loading="lazy">
+
+                <div>
+                    <h3>Morada do Caos</h3>
+                    <p>Pintura personalizada</p>
+                </div>
+
+            </div>
+
+            <i class="bi bi-quote Feedback-Aspas"
+               aria-hidden="true"></i>
+
+            <blockquote>
+                Queria uma pintura que me representasse,
+                para colocar na minha mesa de trabalho.
+                Acho que pegou bem a minha essência!! 😂
+                Ficou incrível!!
+            </blockquote>
+
+            <div class="Feedback-Cliente">
+
+                <div class="Feedback-Avatar" aria-hidden="true">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <!-- INSERIR NOME DO CLIENTE -->
+                    <h3>Jeniffer Cardoso</h3>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- FEEDBACK 03 - RPG -->
+
+        <article class="Feedback-Card">
+
+            <span class="Fita" aria-hidden="true"></span>
+
+            <div class="Feedback-Obra">
+
+                <img src="./img/Arte para RPG.jpeg"
+                     alt="Além da Imaginação"
+                     loading="lazy">
+
+                <div>
+                    <h3>Além da Imaginação</h3>
+                    <p>Ilustração digital para RPG</p>
+                </div>
+
+            </div>
+
+            <i class="bi bi-quote Feedback-Aspas"
+               aria-hidden="true"></i>
+
+            <blockquote>
+                Já conhecia o trabalho da Desi,
+                quando meu grupo de RPG quis um desenho
+                de todos os jogadores ela foi a primeira
+                que lembrei.
+                Ficou incrível, nós amamos muito.
+            </blockquote>
+
+            <div class="Feedback-Cliente">
+
+                <div class="Feedback-Avatar" aria-hidden="true">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <!-- INSERIR NOME DO CLIENTE -->
+                    <h3>Carolina</h3>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- FEEDBACK 04 - HOLLOW KNIGHT -->
+
+        <article class="Feedback-Card">
+
+            <span class="Fita" aria-hidden="true"></span>
+
+            <div class="Feedback-Obra">
+
+                <img src="./img/pintura-HollowKnight.jpeg"
+                     alt="Encontro em Hallownest"
+                     loading="lazy">
+
+                <div>
+                    <h3>Encontro em Hallownest</h3>
+                    <p>Pintura personalizada</p>
+                </div>
+
+            </div>
+
+            <i class="bi bi-quote Feedback-Aspas"
+               aria-hidden="true"></i>
+
+            <blockquote>
+                Encomendei um quadro do meu jogo preferido,
+                ficou bem detalhado e tem várias referências.
+                Coloquei na estante do meu quarto,
+                valeu muito.
+            </blockquote>
+
+            <div class="Feedback-Cliente">
+
+                <div class="Feedback-Avatar" aria-hidden="true">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <!-- INSERIR NOME DO CLIENTE -->
+                    <h3>Wellington Nilmar</h3>
+                </div>
+
+            </div>
+
+        </article>
+
+            <article class="Feedback-Card" style="--feedback-cor: var(--rosa);">
+
+            <span class="Fita" aria-hidden="true"></span>
+
+            <div class="Feedback-Obra">
+            <img src="./img/menina e cachorro.jpeg"
+                        alt="Pequenas Aventuras" loading="lazy">
+
+            <div>
+            <h3>Pequenas Aventuras</h3>
+            <p>Pintura personalizada</p>
+            </div>
+            </div>
+
+            <i class="bi bi-quote Feedback-Aspas" aria-hidden="true"></i>
+
+            <blockquote>
+             Essa arte foi inspirada numa foto minha com a minha
+             cachorrinha que já virou estrelinha, agora eu tenho
+             a gente pra sempre na parede e no meu coração.
+             Foi o presente de aniversário mais sensível e lindo
+             que eu já recebi!
+            </blockquote>
+
+            <div class="Feedback-Cliente">
+            <div class="Feedback-Avatar" aria-hidden="true">
+             <i class="bi bi-person"></i>
+            </div>
+
+            <h3>Rithiely Pereira</h3>
+            </div>
+
+            </article>
+
+    </div>
+
+
+    <!-- BRILHOS DECORATIVOS -->
+
+    <span class="Brilho Brilho-Amarelo Brilho-Grande"
+          style="top: 15%; left: 6%;"
+          aria-hidden="true">✦</span>
+
+    <span class="Brilho Brilho-Lilas Brilho-Medio"
+          style="top: 25%; right: 8%;"
+          aria-hidden="true">✧</span>
+
+    <span class="Brilho Brilho-Rosa Brilho-Pequeno"
+          style="bottom: 12%; left: 4%;"
+          aria-hidden="true">✧</span>
+
+    <span class="Brilho Brilho-Azul Brilho-Medio"
+          style="bottom: 8%; right: 5%;"
+          aria-hidden="true">✦</span>
+
+    <span class="Brilho Brilho-Laranja Brilho-Pequeno"
+          style="top: 10%; right: 20%;"
+          aria-hidden="true">✦</span>
+
+</section>
+
+<!-- =========================================
+                  ENCOMENDAS
+========================================= -->
+
+<section id="Encomenda">
+
+    <!-- APRESENTAÇÃO DAS ENCOMENDAS -->
+
+    <div id="Encomenda-Textos">
+
+        <small>Feito especialmente para você</small>
+
+        <h2>Vamos criar algo <strong>único?</strong></h2>
+
+        <p class="Encomenda-Introducao">
+            Cada criação carrega uma história.
+            Vamos transformar suas ideias em algo especial,
+            feito exclusivamente para você.
+        </p>
+
+        <h3 class="Encomenda-Subtitulo">Como funciona?</h3>
+
+        <!-- BILHETES DO ATELIÊ -->
+
+        <article id="Encomenda-Etapas">
+
+            <!-- ETAPA 01 -->
+
+            <div class="Encomenda-Etapa">
+
+                <span class="Fita" aria-hidden="true"></span>
+
+                <span class="Encomenda-Numero">01</span>
+
+                <div class="Encomenda-Etapa-Texto">
+
+                    <h4>Compartilhe sua ideia</h4>
+
+                    <p>Você me conta o que você imaginou.</p>
+
+                </div>
+
+                <i class="bi bi-lightbulb Encomenda-Etapa-Icone"
+                   aria-hidden="true"></i>
+
+                <svg class="Encomenda-Seta Encomenda-Seta-Direita"
+                     viewBox="0 0 60 65"
+                     aria-hidden="true">
+
+                    <path d="M8 5 Q55 15 35 55 M25 43 L35 55 L47 46"/>
+
+                </svg>
+
+            </div>
+
+            <!-- ETAPA 02 -->
+
+            <div class="Encomenda-Etapa">
+
+                <span class="Fita" aria-hidden="true"></span>
+
+                <span class="Encomenda-Numero">02</span>
+
+                <div class="Encomenda-Etapa-Texto">
+
+                    <h4>Nós conversamos</h4>
+
+                    <p>Alinhamos detalhes, valores e prazos.</p>
+
+                </div>
+
+                <i class="bi bi-chat-dots Encomenda-Etapa-Icone"
+                   aria-hidden="true"></i>
+
+                <svg class="Encomenda-Seta Encomenda-Seta-Esquerda"
+                     viewBox="0 0 60 65"
+                     aria-hidden="true">
+
+                    <path d="M50 5 Q5 15 25 55 M13 46 L25 55 L35 43"/>
+
+                </svg>
+
+            </div>
+
+            <!-- ETAPA 03 -->
+
+            <div class="Encomenda-Etapa">
+
+                <span class="Fita" aria-hidden="true"></span>
+
+                <span class="Encomenda-Numero">03</span>
+
+                <div class="Encomenda-Etapa-Texto">
+
+                    <h4>Sua arte ganha vida</h4>
+
+                    <p>Crio sua peça com todo carinho.</p>
+
+                </div>
+
+                <i class="bi bi-brush Encomenda-Etapa-Icone"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <!-- BRILHOS DECORATIVOS -->
+
+            <span class="Brilho Brilho-Lilas Brilho-Medio"
+                  style="top: 0; right: 0;"
+                  aria-hidden="true">✦</span>
+
+            <span class="Brilho Brilho-Rosa Brilho-Pequeno"
+                  style="top: 40%; left: 0;"
+                  aria-hidden="true">✧</span>
+
+            <span class="Brilho Brilho-Verde Brilho-Medio"
+                  style="bottom: 0; right: 0;"
+                  aria-hidden="true">✦</span>
+
+        </article>
+
+        <!-- FRASE ARTÍSTICA -->
+
+        <p class="Encomenda-Frase">
+            Sua ideia, minhas cores, nossa criação.
+            <i class="bi bi-heart" aria-hidden="true"></i>
+        </p>
+
+    </div>
+
+
+    <!-- =====================================
+              FORMULÁRIO DE ORÇAMENTO
+    ====================================== -->
+
+<!-- FORMULÁRIO DE ORÇAMENTO -->
+
+<div id="Encomenda-Formulario" class="Prancheta">
+
+    <span class="Prancheta-Fundo" aria-hidden="true"></span>
+    <span class="Fita" aria-hidden="true"></span>
+
+    <div class="Orcamento-Decoracoes" aria-hidden="true">
+        <span>✦</span>
+        <span>✧</span>
+    </div>
+
+    <i class="bi bi-palette Orcamento-Icone" aria-hidden="true"></i>
+
+    <h2>Peça seu <strong>orçamento</strong></h2>
+
+    <p>
+        Me conte um pouco sobre sua ideia.
+        Vamos criar algo especial juntos!
+    </p>
+
+    <button type="button"
+            id="Orcamento-Abrir"
+            aria-expanded="false"
+            aria-controls="Encomenda-Forms">
+
+        <span>Peça seu orçamento</span>
+        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+
+    </button>
+
+    <form id="Encomenda-Forms"
+          action=""
+          method="POST"
+          enctype="multipart/form-data"
+          hidden>
+
+        <div class="Encomenda-Campos">
+
+            <div class="Encomenda-Campo">
+                <label for="nome">Nome completo *</label>
+
+                <input type="text"
+                       name="nome"
+                       id="nome"
+                       autocomplete="name"
+                       placeholder="Seu nome"
+                       required>
+            </div>
+
+            <div class="Encomenda-Campo">
+                <label for="email">E-mail *</label>
+
+                <input type="email"
+                       name="email"
+                       id="email"
+                       autocomplete="email"
+                       placeholder="Seu e-mail"
+                       required>
+            </div>
+
+            <div class="Encomenda-Campo">
+                <label for="telefone">WhatsApp</label>
+
+                <input type="tel"
+                       name="telefone"
+                       id="telefone"
+                       autocomplete="tel"
+                       placeholder="(00) 00000-0000">
+            </div>
+
+            <div class="Encomenda-Campo">
+                <label for="tipo-arte">Tipo de arte *</label>
+
+                <select name="tipo-arte" id="tipo-arte" required>
+
+                    <option value="">Selecione</option>
+                    <option value="pinturas">Pintura</option>
+                    <option value="desenhos">Desenho no papel</option>
+                    <option value="artesanato">Artesanato</option>
+                    <option value="ilustracoes">Ilustração digital</option>
+                    <option value="design">Estampas e design</option>
+                    <option value="outros">Outra ideia</option>
+
+                </select>
+            </div>
+
+        </div>
+
+        <!-- DESCRIÇÃO -->
+
+        <div class="Encomenda-Campo Encomenda-Descricao">
+
+            <label for="ideia">Conte um pouco sobre sua ideia *</label>
+
+            <textarea name="ideia"
+                      id="ideia"
+                      placeholder="O que você está imaginando?"
+                      required></textarea>
+
+            <button type="button" id="Assistente-Abrir">
+
+                <i class="bi bi-stars" aria-hidden="true"></i>
+
+                <span>
+                    <strong>Precisa de ajuda para descrever?</strong>
+                    <small>Experimente o Assistente Criativo.</small>
+                </span>
+
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+
+            </button>
+
+        </div>
+
+        <!-- IMAGENS DE REFERÊNCIA -->
+
+        <div id="Encomenda-Imagens">
+
+            <p class="Orcamento-Label">
+                Imagens de referência (opcional)
+            </p>
+
+            <div class="Orcamento-Ferramentas">
+
+                <div class="Encomenda-Anexo" id="Area-Anexo">
+
+                    <label for="referencias" class="Anexo-Botao">
+
+                        <i class="bi bi-image" aria-hidden="true"></i>
+
+                        <strong>Anexar imagens</strong>
+
+                        <small>Use suas referências</small>
+
+                    </label>
+
+                    <input type="file"
+                           id="referencias"
+                           name="referencias[]"
+                           accept="image/jpeg,image/png,image/webp"
+                           aria-describedby="Anexo-Contador Anexo-Erro"
+                           multiple>
+
+                </div>
+
+                <button type="button" id="Desenho-Abrir">
+
+                    <i class="bi bi-pencil-square" aria-hidden="true"></i>
+
+                    <strong>Criar desenho</strong>
+
+                    <small>Desenhe sua ideia</small>
+
+                </button>
+
+            </div>
+
+            <p id="Anexo-Contador" aria-live="polite">
+                0 de 5 imagens selecionadas
+            </p>
+
+            <small class="Orcamento-Limite">
+                JPG, PNG ou WEBP · Até 5 MB por imagem
+            </small>
+
+            <p id="Anexo-Erro" role="alert"></p>
+
+            <div id="Anexo-Previa"></div>
+
+        </div>
+
+        <!-- DATA OPCIONAL -->
+
+        <details class="Orcamento-Data">
+
+            <summary>
+                <i class="bi bi-calendar3" aria-hidden="true"></i>
+                Tem alguma data em mente?
+            </summary>
+
+            <div class="Encomenda-Campo">
+
+                <label for="prazo">Data desejada (opcional)</label>
+
+                <input type="date" name="prazo" id="prazo">
+
+                <small>
+                    O prazo será combinado diretamente com a artista,
+                    conforme sua disponibilidade.
+                </small>
+
+            </div>
+
+        </details>
+
+        <!-- ENVIO -->
+
+        <button type="submit">
+
+            Solicitar orçamento
+
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+
+        </button>
+
+        <small class="Orcamento-Privacidade">
+            Seus dados serão utilizados para o atendimento da encomenda.
+        </small>
+
+    </form>
+
+</div>
+
+</section>
+
+</div> <!-- Fundo-Artistico -->
+</main>
+
+<!-- ======================================
+                RODAPÉ
+======================================= -->
+
+<footer id="Contato">
+
+    <article id="Rodape">
+
+        <!-- IDENTIDADE E REDES SOCIAIS -->
+
+        <div id="Rodape-Superior">
+
+            <div id="Rodape-Texto">
+
+                <img class="Rodape-Logo"
+                     src="./img/Logo Floral Verde com Pinceladas Coloridas.png"
+                     alt="Logo Desirée Cardoso">
+
+                <div>
+                    <h3>Desirée Cardoso</h3>
+                    <p>ARTE FEITA PARA SENTIR.</p>
+                </div>
+
+            </div>
+
+            <!-- REDES SOCIAIS -->
+
+            <div id="Rodape-Redes">
+
+                <a href="https://wa.me/5551991629310"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Entrar em contato pelo WhatsApp"
+                   title="WhatsApp">
+
+                    <i class="bi bi-whatsapp"
+                       aria-hidden="true"></i>
+
+                </a>
+
+                <a href="https://www.instagram.com/arte_da_dec?lqvp=a3k0b29oY2Qwd2hs"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Visitar Instagram"
+                   title="Instagram">
+
+                    <i class="bi bi-instagram"
+                       aria-hidden="true"></i>
+
+                </a>
+
+                <a href="mailto:desireexavierxavier2@gmail.com"
+                   aria-label="Enviar e-mail"
+                   title="E-mail">
+
+                    <i class="bi bi-envelope"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU DE NAVEGAÇÃO -->
+
+        <nav id="Rodape-menu"
+             aria-label="Navegação do rodapé">
+
+            <ul class="Rodape-Links">
+
+                <li><a href="#Inicio">Início</a></li>
+
+                <li><a href="#Galeria">Portfólio</a></li>
+
+                <li><a href="#Sobre">Sobre</a></li>
+
+                <li><a href="#Feedbacks">Feedbacks</a></li>
+
+                <!-- Adicionar o Laboratório aqui futuramente -->
+
+                <li><a href="#Encomenda">Encomendas</a></li>
+
+            </ul>
+
+        </nav>
+
+
+        <!-- DIREITOS AUTORAIS E CRÉDITOS -->
+
+        <div id="Rodape-Inferior">
+
+            <p>&copy; 2026 Desirée Cardoso</p>
+
+            <p>
+                Desenvolvido com cuidado por
+                <strong>Bloom Byte</strong>
+            </p>
+
+        </div>
+
+    </article>
+
+</footer>
+
+
+<!-- ====================================== -->
+<!-- MODAL DE VISUALIZAÇÃO DAS OBRAS -->
+<!-- ====================================== -->
+<dialog id="Modal-Galeria" aria-label="Visualização da obra">
+    <button id="Modal-Fechar" type="button" aria-label="Fechar imagem">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <button id="Modal-Anterior" type="button" aria-label="Imagem anterior">
+        <i class="bi bi-chevron-left"></i>
+    </button>
+    <div id="Modal-Conteudo">
+        <img id="Modal-Imagem" alt="">
+        <h3 id="Modal-Titulo"></h3>
+        <p id="Modal-Categoria"></p>
+        <span id="Modal-Contador"></span>
+    </div>
+    <button id="Modal-Proximo" type="button" aria-label="Próxima imagem">
+        <i class="bi bi-chevron-right"></i>
+    </button>
+</dialog>
+<!-- ====================================== -->
+<!-- BOTÃO VOLTAR AO TOPO -->
+<!-- ====================================== -->
+<button id="Voltar-Topo" type="button" aria-label="Voltar ao topo">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Acessibilidade em Libras -->
+
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+<script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+
+
+<!-- CONFIRMAÇÃO DE ORÇAMENTO -->
+
+<dialog id="Orcamento-Sucesso"
+        aria-labelledby="Orcamento-Sucesso-Titulo">
+
+    <div class="Sucesso-Icone">
+        <i class="bi bi-check-circle-fill"
+           aria-hidden="true"></i>
+    </div>
+
+    <h2 id="Orcamento-Sucesso-Titulo">
+        Solicitação concluída!
+    </h2>
+
+    <p class="Sucesso-Frase">
+        Toda grande arte começa com uma ideia.
+    </p>
+
+    <p class="Sucesso-Descricao">
+        Seu pedido de orçamento foi preenchido
+        e validado com sucesso!
+    </p>
+
+    <p class="Sucesso-Aviso">
+        Versão demonstrativa para fins acadêmicos.
+        Nenhuma informação foi enviada.
+    </p>
+
+    <button type="button" id="Sucesso-Fechar">
+        Concluir
+        <i class="bi bi-check-lg"
+           aria-hidden="true"></i>
+    </button>
+
+</dialog>
+
+<script src="./js/main.js"></script>
+<script src="./js/assistente.js"></script>
+<script src="./js/desenho.js"></script>
+<script src="./js/acessibilidade.js"></script>
+
+</body>
+</html>

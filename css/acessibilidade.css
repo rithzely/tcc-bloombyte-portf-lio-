@@ -1,0 +1,834 @@
+/* ==================================================
+   PAINEL DE ACESSIBILIDADE
+================================================== */
+
+.acessibilidade-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1100;
+}
+
+/* Botão flutuante */
+
+#btn-acessibilidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    background: #176B47;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+
+    cursor: pointer;
+    box-shadow: 0 4px 15px #15302930;
+
+    transition: transform 0.3s ease,
+                background-color 0.3s ease;
+}
+
+#btn-acessibilidade img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+#btn-acessibilidade:hover {
+    background-color: #0D4633;
+    transform: scale(1.08);
+}
+
+/* ==================================================
+   ESTRUTURA DO PAINEL
+================================================== */
+
+#menu-acessibilidade {
+    position: absolute;
+    bottom: 65px;
+    left: 0;
+
+    width: 320px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100dvh - 110px);
+
+    background-color: #FFFFFF;
+    border: 1px solid #C9DCC2;
+    border-radius: 16px;
+
+    box-shadow: 0 12px 40px #15302930;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#menu-acessibilidade.oculto {
+    display: none !important;
+}
+
+/* ==================================================
+   CABEÇALHO
+================================================== */
+
+.Acessibilidade-Cabecalho {
+    padding: 16px;
+    background-color: #0D4935;
+    border-bottom: 3px solid #F9CF53;
+    color: #FFFFFF;
+}
+
+.Acessibilidade-Titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.Acessibilidade-Titulo > i {
+    font-size: 23px;
+}
+
+#Acessibilidade-Titulo {
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.Acessibilidade-Cabecalho p {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #C8DEBB;
+}
+
+#fechar-acessibilidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+
+    border: none;
+    background: transparent;
+    color: #FFFFFF;
+
+    font-size: 17px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+#fechar-acessibilidade:hover {
+    background-color: #FFFFFF20;
+}
+
+/* ==================================================
+   CONTEÚDO
+================================================== */
+
+.Acessibilidade-Conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+}
+
+/* Controle do tamanho da fonte */
+
+.Acessibilidade-Fonte {
+    padding: 12px;
+    background-color: #EDF4E8;
+    border: 1px solid #C9DCC2;
+    border-radius: 10px;
+}
+
+.Acessibilidade-Fonte > p {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #153029;
+    margin-bottom: 10px;
+}
+
+.Acessibilidade-Fonte-Controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.Acessibilidade-Fonte-Controles button {
+    width: 44px;
+    height: 44px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #C9DCC2;
+    border-radius: 8px;
+
+    color: #176B47;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#porcentagem-fonte {
+    color: #176B47;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* ==================================================
+   BOTÕES DAS FUNCIONALIDADES
+================================================== */
+
+.Acessibilidade-Opcoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.Acessibilidade-Opcoes button {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 76px;
+    padding: 10px 6px;
+
+    background-color: #EDF4E8;
+    border: 1px solid #C9DCC2;
+    border-radius: 10px;
+
+    color: #153029;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.Acessibilidade-Opcoes button i {
+    font-size: 23px;
+    color: #176B47;
+    line-height: 1;
+}
+
+.Acessibilidade-Opcoes button span {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.Acessibilidade-Opcoes button:hover {
+    background-color: #DCEBD5;
+    border-color: #81B65B;
+}
+
+/* Funcionalidade ativada */
+
+.Acessibilidade-Opcoes button[aria-pressed="true"] {
+    background-color: #176B47;
+    border-color: #176B47;
+    color: #FFFFFF;
+}
+
+.Acessibilidade-Opcoes button[aria-pressed="true"] i {
+    color: #FFFFFF;
+}
+
+.Acessibilidade-Opcoes button[aria-pressed="true"]::after {
+    content: "✓";
+    position: absolute;
+    top: 5px;
+    right: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Botões desabilitados */
+
+#menu-acessibilidade button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==================================================
+   RESTAURAR CONFIGURAÇÕES
+================================================== */
+
+#restaurar-acessibilidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+
+    background-color: #176B47;
+    border: none;
+    border-radius: 8px;
+
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#restaurar-acessibilidade:hover {
+    background-color: #0D4633;
+}
+
+.Acessibilidade-Frase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    color: #60716B;
+    font-size: 11px;
+    text-align: center;
+    font-style: italic;
+}
+
+.Acessibilidade-Frase i {
+    color: #F54B91;
+}
+
+#Acessibilidade-Mensagem {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #176B47;
+}
+
+#Acessibilidade-Mensagem:empty {
+    display: none;
+}
+
+/* ==================================================
+   FOCO PELO TECLADO
+================================================== */
+
+#menu-acessibilidade button:focus-visible,
+#btn-acessibilidade:focus-visible {
+    outline: 3px solid #176B47;
+    outline-offset: 3px;
+}
+
+.Acessibilidade-Cabecalho button:focus-visible {
+    outline-color: #F9CF53 !important;
+}
+
+/* ==================================================
+   FUNCIONALIDADE: FONTE LEGÍVEL
+================================================== */
+
+body.fonte-legivel :is(
+    h1, h2, h3, h4, h5, h6,
+    p, a, small, label, button,
+    input, select, textarea,
+    figcaption, li, strong, em,
+    blockquote, span
+) {
+    font-family: Arial, Verdana, sans-serif !important;
+    font-style: normal !important;
+}
+
+/* Preservar os ícones */
+
+body.fonte-legivel .bi,
+body.fonte-legivel .bi::before {
+    font-family: bootstrap-icons !important;
+}
+
+/* ==================================================
+   FUNCIONALIDADE: ESPAÇAMENTO DE TEXTO
+================================================== */
+
+body.espacamento-texto :is(
+    h1, h2, h3, h4, h5, h6,
+    p, a, small, label,
+    figcaption, li, blockquote,
+    input, textarea, select, button
+) {
+    letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important;
+    line-height: 1.5 !important;
+}
+
+body.espacamento-texto p {
+    margin-bottom: 2em;
+}
+
+/* Evitar que o painel fique desorganizado */
+
+body.espacamento-texto #menu-acessibilidade p {
+    margin-bottom: 8px;
+}
+
+/* ==================================================
+   FUNCIONALIDADE: PAUSAR ANIMAÇÕES
+================================================== */
+
+body.sem-animacoes,
+body.modo-simplificado {
+    scroll-behavior: auto !important;
+}
+
+html:has(body.sem-animacoes),
+html:has(body.modo-simplificado) {
+    scroll-behavior: auto !important;
+}
+
+body.sem-animacoes *,
+body.sem-animacoes *::before,
+body.sem-animacoes *::after,
+body.modo-simplificado *,
+body.modo-simplificado *::before,
+body.modo-simplificado *::after {
+    animation-play-state: paused !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+/* Manter elementos de entrada visíveis */
+
+body.sem-animacoes .revelar,
+body.modo-simplificado .revelar {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* ==================================================
+   FUNCIONALIDADE: MODO SIMPLIFICADO
+================================================== */
+
+body.modo-simplificado {
+    background-image: none !important;
+    background-color: #FAF9F4;
+}
+
+/* Esconder somente elementos decorativos */
+
+body.modo-simplificado .Brilho,
+body.modo-simplificado .Fita,
+body.modo-simplificado .Inicio-Decoracoes,
+body.modo-simplificado .Cabecalho-Decoracoes,
+body.modo-simplificado .Sobre-Paleta,
+body.modo-simplificado .Encomenda-Seta,
+body.modo-simplificado .Inicio-Decoracao {
+    display: none !important;
+}
+
+/* Remover papéis decorativos de fundo */
+
+body.modo-simplificado .Prancheta::before,
+body.modo-simplificado .Prancheta::after,
+body.modo-simplificado #Inicio-Imagem::before,
+body.modo-simplificado #Rodape-Texto::before,
+body.modo-simplificado #Rodape-Texto::after,
+body.modo-simplificado footer#Contato::before {
+    display: none !important;
+}
+
+/* Remover pinceladas dos títulos */
+
+body.modo-simplificado h1 strong::after,
+body.modo-simplificado h2 strong::after {
+    display: none !important;
+}
+
+/* Retirar inclinações decorativas */
+
+body.modo-simplificado .Encomenda-Etapa,
+body.modo-simplificado .Feedback-Card,
+body.modo-simplificado .Hero-Polaroid,
+body.modo-simplificado .Inicio-Obra,
+body.modo-simplificado #Sobre-Imagem span {
+    transform: none !important;
+}
+
+/* Simplificar sombras */
+
+body.modo-simplificado .Prancheta-Fundo,
+body.modo-simplificado .Feedback-Card,
+body.modo-simplificado .Encomenda-Etapa,
+body.modo-simplificado #Galeria-Menu [data-categoria] > div {
+    box-shadow: none !important;
+}
+
+/* ==================================================
+   ALTO CONTRASTE - CORREÇÕES DO INÍCIO
+================================================== */
+
+body.alto-contraste .Inicio-Decoracoes {
+    display: none !important;
+}
+
+body.alto-contraste #Inicio-Texto {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #FFFFFF;
+    border-radius: 8px;
+}
+
+body.alto-contraste #Inicio-Texto h1,
+body.alto-contraste #Inicio-Texto p {
+    color: #FFFFFF !important;
+}
+
+body.alto-contraste #Inicio-Texto h1 strong {
+    color: #FFFF00 !important;
+}
+
+body.alto-contraste #Inicio-Texto h1 strong::after {
+    display: none !important;
+}
+
+body.alto-contraste #Inicio-Texto .Inicio-Botao {
+    background-color: #000000 !important;
+    color: #FFFF00 !important;
+    border: 1px solid #FFFFFF !important;
+}
+
+body.alto-contraste #Inicio-Texto .Inicio-Botao:hover {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+/* ==================================================
+   ALTO CONTRASTE DO PAINEL
+================================================== */
+
+body.alto-contraste #menu-acessibilidade {
+    background: #000000 !important;
+    border: 2px solid #FFFFFF !important;
+}
+
+body.alto-contraste .Acessibilidade-Opcoes
+button[aria-pressed="true"],
+body.alto-contraste .Acessibilidade-Opcoes
+button[aria-pressed="true"] * {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+body.alto-contraste #menu-acessibilidade
+button:focus-visible {
+    outline: 3px solid #FFFF00 !important;
+}
+
+body.alto-contraste #btn-acessibilidade {
+    border: 2px solid #FFFFFF !important;
+}
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 600px) {
+
+    .acessibilidade-container {
+        bottom: 15px;
+        left: 15px;
+    }
+
+    #btn-acessibilidade {
+        width: 46px;
+        height: 46px;
+    }
+
+    #btn-acessibilidade img {
+        width: 25px;
+        height: 25px;
+    }
+
+    #menu-acessibilidade {
+        bottom: 58px;
+        width: 290px;
+        max-width: calc(100vw - 30px);
+        max-height: calc(100dvh - 95px);
+    }
+
+    .Acessibilidade-Cabecalho {
+        padding: 12px;
+    }
+
+    #Acessibilidade-Titulo {
+        font-size: 16px;
+    }
+
+    .Acessibilidade-Conteudo {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .Acessibilidade-Opcoes button {
+        min-height: 68px;
+        padding: 8px 5px;
+    }
+
+    .Acessibilidade-Opcoes button i {
+        font-size: 20px;
+    }
+
+    .Acessibilidade-Opcoes button span {
+        font-size: 11px;
+    }
+}
+
+/* Preferência de movimento do dispositivo */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .acessibilidade-container *,
+    .acessibilidade-container *::before,
+    .acessibilidade-container *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==================================================
+   ACESSIBILIDADE - CARROSSEL SOBRE A ARTISTA
+================================================== */
+
+/* Alto contraste */
+
+body.alto-contraste .Sobre-Decoracoes {
+    display: none !important;
+}
+
+body.alto-contraste #Sobre-Carrossel {
+    border-color: #FFFFFF !important;
+}
+
+body.alto-contraste #Sobre-Pausar {
+    background: transparent !important;
+    border: none !important;
+}
+
+body.alto-contraste #Sobre-Pausar i {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+}
+
+/* Modo simplificado */
+
+body.modo-simplificado .Sobre-Decoracoes {
+    display: none !important;
+}
+
+/* Pausar animações */
+
+body.sem-animacoes #Sobre-Trilha,
+body.modo-simplificado #Sobre-Trilha {
+    transition: none !important;
+}
+
+/* Botão desabilitado */
+
+#Sobre-Pausar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Preferências de movimento do dispositivo */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #Sobre-Trilha {
+        transition: none !important;
+    }
+
+    .Sobre-Decoracoes *,
+    .Sobre-Decoracoes *::before,
+    .Sobre-Decoracoes *::after {
+        animation: none !important;
+    }
+
+}
+
+/* ==========================================
+   ALTO CONTRASTE - LOGO DO CABEÇALHO
+========================================== */
+
+body.alto-contraste #Cabecalho-Icone,
+body.alto-contraste #Cabecalho-Icone a,
+body.alto-contraste #Cabecalho-Icone img {
+    background-color: #FFFFFF !important;
+    border-radius: 50%;
+}
+
+body.alto-contraste #Cabecalho-Icone img {
+    filter: none !important;
+}
+
+/* ==================================================
+   LEITURA POR APONTAMENTO
+================================================== */
+
+body.leitura-ativa .Texto-Em-Leitura {
+
+    outline: 2px solid #E5B83D;
+    outline-offset: 4px;
+
+    background-color: rgba(249, 207, 83, 0.20);
+
+    border-radius: 4px;
+
+}
+
+body.alto-contraste.leitura-ativa .Texto-Em-Leitura {
+
+    outline: 3px solid #FFFF00 !important;
+
+}
+
+/* ==================================================
+   ACESSIBILIDADE — DESTACAR INTERAÇÕES
+================================================== */
+
+/* Elementos interativos */
+
+body.destacar-interacoes :is(
+    a[href],
+    button,
+    .Anexo-Botao,
+    input:not([type="hidden"]),
+    select,
+    textarea,
+    summary,
+    [role="button"],
+    [role="link"],
+    [data-filtro],
+    [data-hero-filtro]
+):not(:disabled):not([aria-disabled="true"]):not(.acessibilidade-container *) {
+
+    outline: 3px solid #E5B83D !important;
+    outline-offset: 2px !important;
+
+    box-shadow: 0 0 0 5px #153029 !important;
+
+}
+
+/* Sublinhado dos links */
+
+body.destacar-interacoes a[href]:not(
+    .acessibilidade-container *
+) {
+
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 4px;
+
+}
+
+/* Compatibilidade com alto contraste */
+
+body.alto-contraste.destacar-interacoes :is(
+    a[href],
+    button,
+    input:not([type="hidden"]),
+    select,
+    textarea,
+    summary,
+    [role="button"],
+    [role="link"],
+    [data-filtro],
+    [data-hero-filtro]
+):not(:disabled):not([aria-disabled="true"]):not(.acessibilidade-container *) {
+
+    outline: 3px solid #FFFF00 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 5px #000000 !important;
+
+}
+
+/* Evidenciar o foco durante a navegação por teclado */
+
+body.destacar-interacoes :focus-visible {
+
+    outline: 3px dashed #176B47 !important;
+    outline-offset: 6px !important;
+
+}
+
+body.alto-contraste.destacar-interacoes :focus-visible {
+
+    outline-color: #FFFFFF !important;
+
+}
+
+/* ==================================================
+   ACESSIBILIDADE — CURSOR AMPLIADO
+================================================== */
+
+@media (any-pointer: fine) {
+
+    body.cursor-ampliado {
+
+        --cursor-normal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M5 3 L5 37 L15 27 L24 44 L31 40 L22 23 L40 23 Z' fill='white' stroke='black' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto;
+
+        --cursor-clique: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M18 25 V7 Q18 2 22 2 Q26 2 26 7 V20 Q31 15 34 22 Q39 18 41 25 Q46 23 46 30 V34 Q46 45 34 46 H23 Q17 45 13 38 L5 28 Q2 23 6 21 Q10 19 18 25 Z' fill='white' stroke='black' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 22 2, pointer;
+
+        cursor: var(--cursor-normal);
+
+    }
+
+    /* Elementos clicáveis */
+
+    body.cursor-ampliado :is(
+        a[href],
+        button,
+        select,
+        summary,
+        label[for],
+        [role="button"],
+        [role="link"],
+        [data-filtro],
+        [data-hero-filtro],
+        input[type="checkbox"],
+        input[type="radio"]
+    ):not(:disabled) {
+
+        cursor: var(--cursor-clique) !important;
+
+    }
+
+    /* Campos de digitação */
+
+    body.cursor-ampliado :is(
+        textarea,
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="search"],
+        input[type="password"]
+    ) {
+
+        cursor: text !important;
+
+    }
+
+    /* Preserva os cursores da ferramenta de desenho */
+
+    body.cursor-ampliado canvas {
+
+        cursor: crosshair;
+
+    }
+
+}

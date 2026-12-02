@@ -1,0 +1,319 @@
+/* =========================================
+   01. JANELA DE DESENHO
+========================================= */
+
+#Desenho-Janela {
+    width: min(900px, calc(100% - 32px));
+}
+
+.Desenho-Introducao {
+    color: #60716B;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+/* =========================================
+   02. BARRA DE FERRAMENTAS
+========================================= */
+
+.Desenho-Barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 9px;
+    background: #EAF1E4;
+    border: 1px solid #C9DCC2;
+    border-radius: 9px;
+    margin-bottom: 10px;
+}
+
+.Desenho-Ferramenta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 5px;
+    background: #FFFFFF;
+    border: 1px solid #C9DCC2;
+    border-radius: 7px;
+    color: #176B47;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.Desenho-Ferramenta i {
+    font-size: 19px;
+}
+
+.Desenho-Ferramenta:hover {
+    background: #DCEACD;
+}
+
+.Desenho-Ferramenta[aria-pressed="true"] {
+    background: #176B47;
+    border-color: #176B47;
+    color: #FFFFFF;
+}
+
+.Desenho-Ferramenta:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   03. CORES E ESPESSURA
+========================================= */
+
+.Desenho-Ajustes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-bottom: 10px;
+}
+
+.Desenho-Ajuste {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.Desenho-Ajuste label {
+    color: #153029;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#Desenho-Cor {
+    width: 44px;
+    height: 44px;
+    padding: 3px;
+    border: 1px solid #C9DCC2;
+    border-radius: 7px;
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+#Desenho-Espessura {
+    width: 110px;
+    accent-color: #176B47;
+}
+
+#Desenho-Espessura-Valor {
+    min-width: 30px;
+    font-size: 12px;
+    color: #60716B;
+}
+
+.Desenho-Paleta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.Desenho-Cor-Rapida {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #00000030;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.Desenho-Cor-Rapida[aria-pressed="true"] {
+    outline: 2px solid #176B47;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   04. ÁREA DE DESENHO
+========================================= */
+
+.Desenho-Papel {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #A9C59A;
+    border-radius: 8px;
+}
+
+#Desenho-Canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #FFFFFF;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+}
+
+.Desenho-Texto-Campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.Desenho-Texto-Campo[hidden] {
+    display: none;
+}
+
+.Desenho-Texto-Campo label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#Desenho-Texto {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid #C9DCC2;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #FFFFFF;
+    color: #153029;
+    box-sizing: border-box;
+}
+
+.Desenho-Texto-Campo small {
+    font-size: 11px;
+    color: #60716B;
+}
+
+/* =========================================
+   05. AÇÕES E MENSAGENS
+========================================= */
+
+#Desenho-Mensagem {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #60716B;
+    margin: 9px 0;
+}
+
+.Desenho-Rodape {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #C9DCC2;
+}
+
+.Desenho-Rodape .Criativa-Botao {
+    flex: 1;
+}
+
+.Desenho-Rodape i {
+    margin-right: 5px;
+}
+
+/* =========================================
+   06. RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    #Desenho-Janela {
+        width: calc(100% - 16px);
+        max-height: 95vh;
+        max-height: 95dvh;
+    }
+
+    #Desenho-Janela .Criativa-Corpo {
+        padding: 10px;
+    }
+
+    .Desenho-Introducao {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .Desenho-Barra {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        padding: 5px;
+        margin-bottom: 8px;
+    }
+
+    .Desenho-Ferramenta {
+        min-width: 0;
+        min-height: 44px;
+        font-size: 9px;
+        padding: 4px 2px;
+    }
+
+    .Desenho-Ferramenta i {
+        font-size: 17px;
+    }
+
+    .Desenho-Ajustes {
+        gap: 7px 12px;
+        margin-bottom: 8px;
+    }
+
+    #Desenho-Espessura {
+        width: 85px;
+    }
+
+    .Desenho-Paleta {
+        gap: 4px;
+        margin-bottom: 8px;
+    }
+
+    .Desenho-Cor-Rapida {
+        width: 32px;
+        height: 32px;
+    }
+
+    #Desenho-Texto {
+        font-size: 16px;
+    }
+
+    .Desenho-Rodape .Criativa-Botao {
+        font-size: 12px;
+        padding: 9px 7px;
+    }
+}
+
+@media (max-width: 350px) {
+
+    .Desenho-Barra {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .Desenho-Rodape {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   07. ACESSIBILIDADE
+========================================= */
+
+body.alto-contraste .Desenho-Barra,
+body.alto-contraste .Desenho-Ferramenta {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border-color: #FFFF00 !important;
+}
+
+body.alto-contraste .Desenho-Ferramenta[aria-pressed="true"] {
+    outline: 2px solid #FFFF00;
+}
+
+body.alto-contraste .Desenho-Papel,
+body.alto-contraste #Desenho-Canvas {
+    background: #FFFFFF !important;
+}
+
+body.alto-contraste #Desenho-Canvas {
+    filter: none !important;
+}

@@ -1,0 +1,5122 @@
+/* ============================================================
+     DESIRÉE CARDOSO | ATELIÊ DIGITAL — STYLE.CSS
+     Guia de navegação (Ctrl + F):
+     01. Variáveis e estilos gerais
+     02. Cabeçalho e menu
+     03. Início
+     04. Portfólio e categorias
+     05. Sobre a artista
+     06. Encomendas e formulário
+     07. Contato e rodapé
+     08. Decorações e fundo contínuo
+     09. Modal, acessibilidade e interações
+     As regras responsivas permanecem próximas dos componentes
+     ou no bloco de funcionalidades, para preservar a cascata.
+============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,600;1,700&display=swap');
+:root {
+    --verde-rodape: #0D4633;
+    --fundo-principal: #FAF9F4;
+    --fundo-bege: #F4F1EA;
+    --fundo-rosa: #F8EDF1;
+    --branco: #FFFFFF;
+    --texto-secundario: #60716B;
+    --verde-escuro: #153029;
+    --verde-principal: #176B47;
+    --verde-claro: #83B65B;
+    --rosa: #F54B91;
+    --amarelo: #F9CF53;
+    --azul: #65BDE5;
+    --lilas: #AC87D5;
+    --laranja: #F5A16C;
+    --fundo: #FAF9F4;
+    --verde-pastel: #C8DEBB;
+    --papel-verde: #81B65B;
+    --papel-lilas: #B591DB;
+    --papel-frente: #FCFDF7;
+    --papel-borda: #C9DCC2;
+    --fita-amarela: #F5C84C;
+    --fita-clara: #FFF0B3;
+}
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+body {
+    color: var(--verde-escuro);
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==========================================
+   02. CABEÇALHO E MENU
+========================================== */
+
+#Cabecalho {
+    width: 100%;
+    min-height: 80px;
+    padding: 0 5%;
+
+    position: sticky;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background-color: #0D4935;
+    border-bottom: 4px solid var(--verde-claro);
+    box-shadow: 0 4px 15px #15302920;
+
+    z-index: 1000;
+}
+
+
+/* ==========================================
+   LOGO DO CABEÇALHO
+========================================== */
+
+#Cabecalho-Icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#Cabecalho-Icone a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    background-color: var(--branco);
+    border: 2px solid var(--verde-pastel);
+    border-radius: 50%;
+
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+#Cabecalho-Icone a:hover {
+    transform: rotate(-5deg) scale(1.05);
+}
+
+#Cabecalho-Icone img {
+    display: block;
+    width: 95%;
+    height: 95%;
+    object-fit: contain;
+}
+
+
+/* ==========================================
+   IDENTIDADE DA ARTISTA
+========================================== */
+
+#Cabecalho-Conteudo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+#Cabecalho-Texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+}
+
+#Cabecalho-Texto-Nome {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--branco);
+}
+
+#Cabecalho-Texto-Subtitulo {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--verde-pastel);
+}
+
+
+/* ==========================================
+   BRILHOS DECORATIVOS
+========================================== */
+
+.Cabecalho-Decoracoes {
+    position: relative;
+    width: 40px;
+    height: 38px;
+    margin-left: 10px;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   MENU DE NAVEGAÇÃO
+========================================== */
+
+#Menu {
+    width: auto;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+/* Estrutura compartilhada com o rodapé */
+
+.Menu-Botoes {
+    display: flex;
+    list-style: none;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.Menu-Botoes li {
+    display: flex;
+    align-items: center;
+}
+
+.Menu-Botoes a {
+    position: relative;
+    padding: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+
+/* Links exclusivos do cabeçalho */
+
+#Menu .Menu-Botoes {
+    gap: clamp(12px, 1.8vw, 30px);
+    align-items: center;
+}
+
+#Menu .Menu-Botoes a {
+    display: inline-block;
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: color 0.3s ease;
+}
+
+
+/* ==========================================
+   PINCELADA AMARELA NOS LINKS
+========================================== */
+
+#Menu .Menu-Botoes li:not(#Menu-Botoes-Encomenda) a::after {
+    content: "";
+    position: absolute;
+
+    bottom: -3px;
+    left: 5%;
+
+    width: 90%;
+    height: 4px;
+
+    background-color: var(--amarelo);
+    border-radius: 60% 25% 45% 30%;
+
+    transform: scaleX(0) rotate(-3deg);
+    transform-origin: left;
+
+    transition: transform 0.3s ease;
+}
+
+#Menu .Menu-Botoes li:not(#Menu-Botoes-Encomenda) a:hover {
+    color: var(--amarelo);
+}
+
+#Menu .Menu-Botoes li:not(#Menu-Botoes-Encomenda) a:hover::after,
+#Menu .Menu-Botoes li:not(#Menu-Botoes-Encomenda) a.secao-ativa::after {
+    transform: scaleX(1) rotate(-3deg);
+}
+
+
+/* ==========================================
+   BOTÃO PEDIR ORÇAMENTO
+========================================== */
+
+#Menu #Menu-Botoes-Encomenda a {
+    padding: 14px 26px;
+
+    background-color: var(--verde-pastel);
+    color: #0D4935;
+
+    border: 1px solid transparent;
+    border-radius: 50px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow: 0 5px 15px #00000015;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#Menu #Menu-Botoes-Encomenda a:hover {
+    background-color: var(--branco);
+    color: #0D4935;
+
+    transform: translateY(-3px);
+    box-shadow: 3px 4px 0 var(--amarelo);
+}
+
+#Menu-Botoes-Encomenda a::after {
+    display: none;
+}
+
+
+/* ==========================================
+   MENU HAMBÚRGUER
+========================================== */
+
+#Btn-Hamburguer {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    width: 45px;
+    height: 45px;
+    padding: 10px;
+
+    background-color: var(--verde-pastel);
+    border-radius: 50%;
+    border: none;
+
+    cursor: pointer;
+}
+
+#Btn-Hamburguer span {
+    display: block;
+    width: 100%;
+    height: 3px;
+
+    background-color: #0D4935;
+    border-radius: 4px;
+
+    transition: transform 0.3s ease,
+                opacity 0.3s ease;
+}
+
+
+/* Animação do hambúrguer para X */
+
+#Btn-Hamburguer.ativo span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+#Btn-Hamburguer.ativo span:nth-child(2) {
+    opacity: 0;
+}
+
+#Btn-Hamburguer.ativo span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+#Cabecalho a:focus-visible,
+#Btn-Hamburguer:focus-visible {
+    outline: 2px solid var(--amarelo);
+    outline-offset: 5px;
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE - TABLETS
+========================================== */
+
+@media (max-width: 1200px) {
+
+    #Cabecalho {
+        padding: 0 3%;
+        gap: 15px;
+    }
+
+    .Cabecalho-Decoracoes {
+        display: none;
+    }
+
+    #Menu .Menu-Botoes {
+        gap: 12px;
+    }
+
+    #Cabecalho-Texto-Nome {
+        font-size: 16px;
+    }
+
+    #Cabecalho-Texto-Subtitulo {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    #Menu #Menu-Botoes-Encomenda a {
+        padding: 12px 20px;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE - MENU MOBILE
+========================================== */
+
+@media (max-width: 1000px) {
+
+    #Cabecalho {
+        padding: 0 5%;
+    }
+
+    #Btn-Hamburguer {
+        display: flex;
+    }
+
+    #Menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+        max-height: 0;
+
+        flex-direction: column;
+        align-items: center;
+
+        background-color: #0D4935;
+
+        overflow: hidden;
+        visibility: hidden;
+
+        transition: max-height 0.35s ease,
+                    visibility 0.35s ease;
+    }
+
+    #Menu.ativo {
+        max-height: min(420px, calc(100dvh - 80px));
+        padding: 20px 0;
+        visibility: visible;
+        overflow-y: auto;
+
+        border-bottom: 3px solid var(--verde-claro);
+        box-shadow: 0 10px 20px #15302925;
+    }
+
+    #Menu .Menu-Botoes {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    #Menu .Menu-Botoes a {
+        font-size: 15px;
+    }
+
+    #Menu #Menu-Botoes-Encomenda a {
+        margin-top: 5px;
+        padding: 14px 30px;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE - CELULARES
+========================================== */
+
+@media (max-width: 480px) {
+
+    #Cabecalho-Icone a {
+        width: 48px;
+        height: 48px;
+    }
+
+    #Cabecalho-Conteudo {
+        gap: 10px;
+        min-width: 0;
+        flex-shrink: 1;
+    }
+
+    #Cabecalho-Texto-Nome {
+        font-size: 15px;
+    }
+
+    #Cabecalho-Texto-Subtitulo {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    #Hamburguer {
+        flex-shrink: 0;
+    }
+
+    #Btn-Hamburguer {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+
+/* Respeita a preferência por movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #Cabecalho *,
+    #Cabecalho *::before,
+    #Cabecalho *::after {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* Estilos aplicados quando o Alto Contraste é ativado */
+body.alto-contraste {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+body.alto-contraste a,
+body.alto-contraste h1,
+body.alto-contraste h2 {
+    color: #ffff00 !important; /* Amarelo de alto contraste */
+}
+/* ==================== COMPONENTES REUTILIZÁVEIS ==================== */
+.Prancheta {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+}
+.Prancheta::before,
+.Prancheta::after,
+.Prancheta > .Prancheta-Fundo {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    pointer-events: none;
+}
+.Prancheta::before {
+    content: "";
+    background: var(--papel-verde);
+    transform: rotate(2deg);
+    z-index: -3;
+}
+.Prancheta::after {
+    content: "";
+    background: var(--papel-lilas);
+    transform: rotate(-2deg);
+    z-index: -2;
+}
+.Prancheta > .Prancheta-Fundo {
+    background: var(--papel-frente);
+    border: 1px solid var(--papel-borda);
+    box-shadow: 0 15px 40px #15302915;
+    z-index: -1;
+}
+.Fita {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    width: 125px;
+    height: 38px;
+    background: repeating-linear-gradient(60deg, var(--fita-amarela) 0 8px, var(--fita-clara) 8px 10px);
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 3;
+    pointer-events: none;
+}
+@media (max-width: 768px) {
+    .Prancheta::before { transform: rotate(1deg); }
+    .Prancheta::after { transform: rotate(-1deg); }
+    .Fita { width: 95px; height: 30px; top: -15px; }
+}
+/* Brilhos: use em um contêiner com position: relative. */
+.Brilho {
+    position: absolute;
+    z-index: 5;
+    line-height: 1;
+    pointer-events: none;
+    transform-origin: center;
+    color: var(--brilho-cor, var(--amarelo));
+    font-size: min(var(--brilho-tamanho, var(--brilho-tamanho-base, 30px)), var(--brilho-limite, 100px));
+    animation: BrilhoFlutuar var(--brilho-duracao, 5s) ease-in-out var(--brilho-atraso, 0s) infinite;
+}
+.Brilho-Rosa { --brilho-cor: var(--rosa); }
+.Brilho-Amarelo { --brilho-cor: var(--amarelo); }
+.Brilho-Lilas { --brilho-cor: var(--lilas); }
+.Brilho-Verde { --brilho-cor: var(--verde-claro); }
+.Brilho-Verde-Claro { --brilho-cor: var(--verde-pastel); }
+.Brilho-Azul { --brilho-cor: var(--azul); }
+.Brilho-Laranja { --brilho-cor: var(--laranja); }
+.Brilho-Pequeno { --brilho-tamanho-base: 22px; }
+.Brilho-Medio { --brilho-tamanho-base: 30px; }
+.Brilho-Grande { --brilho-tamanho-base: 42px; }
+.Brilho-Rapido { --brilho-duracao: 4s; }
+.Brilho-Lento { --brilho-duracao: 6.5s; }
+body.alto-contraste .Prancheta::before,
+body.alto-contraste .Prancheta::after,
+body.alto-contraste .Fita,
+body.alto-contraste .Brilho { visibility: hidden; }
+
+/* ==================== INÍCIO ==================== */
+#Inicio {
+    min-height: min(650px, calc(100vh - 80px));
+    padding: 65px 8%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(30px, 5vw, 80px);
+    overflow: hidden;
+}
+#Inicio-Texto {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    padding: clamp(24px, 3.5vw, 48px);
+}
+#Inicio-Texto small {
+    display: inline-block;
+    padding: 9px 15px;
+    background: #FCE9A5;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--verde-principal);
+}
+#Inicio-Texto h1 {
+    font-size: clamp(30px, 4vw, 60px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 22px 0;
+    overflow-wrap: normal;
+    text-wrap: balance;
+}
+#Inicio-Texto h1 strong {
+    display: inline-block;
+    position: relative;
+    isolation: isolate;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    color: var(--verde-principal);
+}
+#Inicio-Texto h1 strong::after {
+    content: "";
+    position: absolute;
+    inset: auto -3% 5%;
+    height: 20%;
+    background: #F9CF53;
+    border-radius: 45% 25% 40% 30%;
+    transform: rotate(-3deg);
+    z-index: -1;
+}
+.Inicio-Descricao {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--texto-secundario);
+    max-width: 550px;
+}
+.Inicio-Botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+.Inicio-Botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border: 1px solid var(--verde-principal);
+    border-radius: 50px;
+    background: var(--verde-principal);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+.Inicio-Botao-Secundario {
+    background: transparent;
+    color: var(--verde-principal);
+}
+.Inicio-Botao:hover {
+    background: var(--verde-rodape);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 4px 4px 0 #F9CF53;
+}
+/* Colagem das obras */
+#Inicio-Imagem {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 510px;
+    aspect-ratio: 1.05;
+    margin: auto;
+}
+#Inicio-Imagem::before {
+    content: "";
+    position: absolute;
+    inset: 7% 5%;
+    background: #C8DEBB;
+    border-radius: 35% 12% 30% 15%;
+    transform: rotate(-5deg);
+    z-index: -1;
+}
+.Inicio-Obra {
+    position: absolute;
+    width: 52%;
+    padding: 8px 8px 10px;
+    background: #FFFDF5;
+    border: 1px solid #EAE5D8;
+    border-radius: 5px;
+    box-shadow: 0 10px 25px #15302925;
+}
+#Inicio-Imagem .Inicio-Obra img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.12;
+    object-fit: cover;
+    border-radius: 3px;
+}
+.Inicio-Obra figcaption {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--verde-principal);
+    padding-top: 7px;
+}
+.Inicio-Obra-Pintura { top: 2%; left: 2%; transform: rotate(-9deg); }
+.Inicio-Obra-Digital { top: 13%; right: 1%; transform: rotate(8deg); }
+.Inicio-Obra-Artesanal { bottom: 1%; left: 25%; transform: rotate(-4deg); z-index: 2; }
+.Inicio-Decoracao { position: absolute; pointer-events: none; }
+.Estrela-Rosa { bottom: 17%; left: 3%; font-size: 42px; color: #F54B91; }
+.Ponto-Lilas { top: 0; right: 10%; width: 15px; height: 15px; border-radius: 50%; background: #AC87D5; }
+.Ponto-Azul { bottom: 10%; right: 5%; width: 18px; height: 18px; border-radius: 50%; background: #65BDE5; }
+@media (max-width: 900px) {
+    #Inicio { grid-template-columns: 1fr; padding: 60px 8%; gap: 38px; text-align: center; }
+    #Inicio-Texto { width: 100%; max-width: 650px; margin: auto; }
+    #Inicio-Texto h1 { font-size: clamp(30px, 6vw, 52px); }
+    .Inicio-Descricao { margin: auto; }
+    .Inicio-Botoes { justify-content: center; }
+    #Inicio-Imagem { max-width: 400px; }
+}
+@media (max-width: 420px) {
+    #Inicio-Texto { padding: 28px 18px; }
+    #Inicio-Texto small { font-size: 10px; }
+    .Inicio-Descricao { font-size: 15px; }
+    .Inicio-Botao { width: 100%; }
+    .Inicio-Obra figcaption { font-size: 10px; }
+}
+.Sobre-Saudacao { font-weight: 700; }
+
+/* ==================== PORTFÓLIO ==================== */
+/* =========================
+          PORTFÓLIO
+========================= */
+#Galeria {
+    width: 100%;
+    padding: 100px 10%;
+    scroll-margin-top: 80px;
+}
+/* Textos da galeria */
+#Galeria > article:first-child {
+    text-align: center;
+    margin-bottom: 45px;
+}
+#Galeria > article:first-child small {
+    color: #176B47;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+#Galeria h2 {
+    font-size: clamp(32px, 5vw, 64px);
+    color: #15352C;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+#Galeria h2 strong {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    color: #176B47;
+}
+#Galeria > article:first-child p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #64766F;
+    font-size: 16px;
+    line-height: 1.8;
+}
+/* Organização da galeria */
+#Galeria-Menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+/* Menu de categorias */
+#Galeria-Menu > ul {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 0;
+}
+#Galeria-Menu > ul li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: 1px solid #DCE5D8;
+    border-radius: 30px;
+    background-color: #FFFFFF;
+    color: #153029;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+/* Pontinhos coloridos */
+#Galeria-Menu > ul li::before {
+    background-color: var(--cor-categoria, #81B65B);
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+/* Paleta das categorias: menu e cards usam a mesma cor. */
+#Galeria-Menu [data-filtro="todas"] { --cor-categoria: #176B47; }
+#Galeria-Menu [data-filtro="pinturas"],
+#Galeria-Menu [data-categoria="pinturas"] { --cor-categoria: #F5C84C; }
+#Galeria-Menu [data-filtro="desenhos"],
+#Galeria-Menu [data-categoria="desenhos"] { --cor-categoria: #B591DB; }
+#Galeria-Menu [data-filtro="artesanato"],
+#Galeria-Menu [data-categoria="artesanato"] { --cor-categoria: #F5A16C; }
+#Galeria-Menu [data-filtro="ilustracoes"],
+#Galeria-Menu [data-categoria="ilustracoes"] { --cor-categoria: #59B9DF; }
+#Galeria-Menu [data-filtro="design"],
+#Galeria-Menu [data-categoria="design"] { --cor-categoria: #EF75AA; }
+
+/* Efeito ao passar o mouse */
+#Galeria-Menu > ul li:hover {
+    transform: translateY(-3px);
+    border-color: #81B65B;
+    box-shadow: 0 5px 12px #15302915;
+}
+/* Categoria selecionada */
+#Galeria-Menu > ul li.ativo {
+    background-color: #176B47;
+    border-color: #176B47;
+    color: #FFFFFF;
+}
+#Galeria-Menu > ul li.ativo::before {
+    background-color: #FFFFFF;
+}
+/* Grupos de obras */
+#Galeria-Menu > [data-categoria] {
+    display: contents;
+}
+/* Cards individuais */
+#Galeria-Menu > [data-categoria] > div {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-width: 0;
+    overflow: hidden;
+    background-color: #FFFEF8;
+    padding: 14px;
+    border: 1px solid #DCE5D8;
+    border-radius: 8px 35px 8px 8px;
+    box-shadow: 0 8px 20px #15302912;
+    transition: 0.3s ease;
+}
+/* Efeito ao passar o mouse */
+#Galeria-Menu > [data-categoria] > div:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px #15302925;
+    border-color: #81B65B;
+}
+/* Imagens das obras */
+#Galeria-Menu img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 5px 24px 5px 5px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+#Galeria-Menu img:hover {
+    transform: scale(1.02);
+}
+/* Título das obras */
+#Galeria-Menu figcaption {
+    font-size: 17px;
+    font-weight: 700;
+    color: #15352C;
+    margin-top: 16px;
+}
+/* Categoria das obras */
+#Galeria-Menu > [data-categoria] > div > p:not(.Galeria-Descricao) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #64766F;
+    margin-top: 6px;
+    margin-bottom: 5px;
+}
+/* Pontinhos coloridos das categorias */
+#Galeria-Menu > [data-categoria] > div > p:not(.Galeria-Descricao)::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--cor-categoria, #81B65B);
+    flex-shrink: 0;
+}
+/* ==========================================
+     DESCRIÇÃO DAS OBRAS NA GALERIA
+========================================== */
+
+#Galeria-Menu .Galeria-Descricao {
+    display: block;
+    overflow-wrap: anywhere;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #64766F;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    padding-top: 12px;
+    border-top: 1px solid #DDE5D8;
+    text-align: left;
+}
+
+#Galeria-Menu [data-categoria] .Galeria-Descricao::before {
+    display: none;
+    content: none;
+}
+
+/* =========================
+        SOBRE A ARTISTA
+========================= */
+#Sobre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+    padding: 100px 10%;
+}
+/* Fotografia da artista */
+#Sobre-Imagem {
+    position: relative;
+    width: 40%;
+    max-width: 450px;
+    flex-shrink: 0;
+}
+/* ==================================================
+   SOBRE - CARROSSEL DE FOTOGRAFIAS
+================================================== */
+
+#Sobre-Carrossel {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 0.85;
+
+    overflow: hidden;
+
+    border: 12px solid #FFFFFF;
+
+    border-radius:
+        46% 54% 45% 55% / 42% 48% 52% 58%;
+
+    background-color: #C8DEBB;
+
+    box-shadow: 0 25px 50px #15302920;
+
+    box-sizing: border-box;
+}
+
+/* Trilha das fotografias */
+
+#Sobre-Trilha {
+    display: flex;
+
+    width: 100%;
+    height: 100%;
+
+    transition: transform 0.9s ease-in-out;
+}
+
+/* Fotografias */
+
+#Sobre-Trilha img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    flex: 0 0 100%;
+    min-width: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ==================================================
+   BOTÃO DE PAUSA - PEQUENO E DISCRETO
+================================================== */
+
+#Sobre-Pausar {
+    position: absolute;
+
+    bottom: 15px;
+    left: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+    z-index: 6;
+}
+
+/* Círculo visível do botão */
+
+#Sobre-Pausar i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    background-color: #176B47;
+    color: #FFFFFF;
+
+    border: 1.5px solid #FFFFFF;
+    border-radius: 50%;
+
+    font-size: 14px;
+
+    box-shadow: 0 3px 8px #15302925;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+#Sobre-Pausar:hover i {
+    background-color: #0D4935;
+    transform: scale(1.1);
+}
+
+#Sobre-Pausar:focus-visible {
+    outline: 3px solid #F9CF53;
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+/* Etiqueta amarela da fotografia */
+#Sobre-Imagem span {
+    position: absolute;
+    bottom: 25px;
+    right: -20px;
+    padding: 15px 24px;
+    background-color: #F5C84C;
+    color: #55451B;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-radius: 30px;
+    transform: rotate(4deg);
+}
+/* Textos */
+#Sobre-Textos {
+    flex: 1;
+    min-width: 0;
+}
+#Sobre-Textos small {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #176B47;
+}
+#Sobre-Textos h2 {
+    font-size: clamp(32px, 4.5vw, 64px);
+    line-height: 1.2;
+    color: #153029;
+    margin: 25px 0 35px;
+}
+#Sobre-Textos h2 strong {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    color: #176B47;
+}
+/* Biografia com linha lateral */
+#Sobre-Biografia {
+    border-left: 2px solid #C5D8C9;
+    padding-left: 25px;
+}
+#Sobre-Biografia p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #64766F;
+    margin-bottom: 18px;
+}
+#Sobre-Biografia p:last-child {
+    margin-bottom: 0;
+}
+/* Assinatura */
+#Sobre-Assinatura {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 600;
+    color: #176B47;
+    margin-top: 30px;
+}
+/* Responsividade */
+@media (max-width: 1000px) {
+    #Sobre {
+        padding: 80px 6%;
+        gap: 45px;
+    }
+}
+@media (max-width: 760px) {
+    #Sobre {
+        flex-direction: column;
+        padding: 60px 7%;
+        gap: 50px;
+    }
+    #Sobre-Imagem {
+        width: 85%;
+        max-width: 340px;
+    }
+    #Sobre-Imagem span {
+        right: -10px;
+        font-size: 9px;
+        padding: 12px 18px;
+    }
+    #Sobre-Textos {
+        width: 100%;
+    }
+    #Sobre-Textos h2 {
+        margin: 20px 0 25px;
+    }
+    #Sobre-Biografia p {
+        font-size: 15px;
+    }
+}
+/* Responsividade para tablets */
+@media (max-width: 1000px) {
+    #Galeria {
+        padding: 70px 6%;
+    }
+    #Galeria-Menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+    #Galeria {
+        padding: 60px 6%;
+    }
+    #Galeria-Menu {
+        grid-template-columns: 1fr;
+    }
+    #Galeria-Menu > ul li {
+        font-size: 11px;
+        padding: 10px 14px;
+    }
+}
+
+/* =========================================
+                  ENCOMENDAS
+========================================= */
+
+#Encomenda {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(35px, 5vw, 75px);
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 65px 6%;
+    box-sizing: border-box;
+    background: transparent;
+    scroll-margin-top: 80px;
+    overflow: hidden;
+}
+
+
+/* =========================================
+              APRESENTAÇÃO
+========================================= */
+
+#Encomenda-Textos {
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+}
+
+#Encomenda-Textos > small {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #FCE9A5;
+    color: var(--verde-principal);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+#Encomenda-Textos > h2 {
+    font-size: clamp(30px, 3.5vw, 46px);
+    color: var(--verde-escuro);
+    line-height: 1.15;
+    margin: 18px 0 12px;
+}
+
+#Encomenda-Textos > h2 strong {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    color: var(--verde-principal);
+}
+
+/* Pincelada amarela */
+
+#Encomenda-Textos > h2 strong::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: -3%;
+    width: 106%;
+    height: 9px;
+    background-color: var(--amarelo);
+    border-radius: 45% 15% 35% 20%;
+    transform: rotate(-3deg);
+    z-index: -1;
+}
+
+#Encomenda-Textos > .Encomenda-Introducao {
+    max-width: 430px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--texto-secundario);
+    margin: 0;
+}
+
+.Encomenda-Subtitulo {
+    font-size: 17px;
+    color: var(--verde-escuro);
+    margin: 20px 0 18px;
+}
+
+
+/* =========================================
+             BILHETES DO ATELIÊ
+========================================= */
+
+#Encomenda-Etapas {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    max-width: 440px;
+    padding: 8px 18px;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.Encomenda-Etapa {
+    --inclinacao: -3deg;
+    --cor-bilhete: #DCEACD;
+    --cor-borda: #B9CDAE;
+    --cor-fita: #F5C84C;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 90%;
+    min-width: 0;
+    padding: 16px 14px;
+    box-sizing: border-box;
+    background-color: var(--cor-bilhete);
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px 10px 5px 4px;
+    box-shadow: 2px 5px 12px #15302915;
+    transform: rotate(var(--inclinacao));
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Bilhete verde */
+
+.Encomenda-Etapa:nth-child(1) {
+    align-self: flex-start;
+}
+
+/* Bilhete lilás */
+
+.Encomenda-Etapa:nth-child(2) {
+    --inclinacao: 3deg;
+    --cor-bilhete: #E8DDF5;
+    --cor-borda: #CBB6DF;
+    --cor-fita: #83B65B;
+
+    align-self: flex-end;
+}
+
+/* Bilhete amarelo */
+
+.Encomenda-Etapa:nth-child(3) {
+    --inclinacao: -2deg;
+    --cor-bilhete: #FCE9A5;
+    --cor-borda: #E6D38C;
+    --cor-fita: #AC87D5;
+
+    align-self: flex-start;
+}
+
+/* Efeito ao passar o mouse */
+
+@media (hover: hover) {
+
+    .Encomenda-Etapa:hover {
+        transform: translateY(-4px) rotate(0);
+        box-shadow: 0 10px 20px #15302925;
+    }
+
+}
+
+/* Fitas dos bilhetes */
+
+.Encomenda-Etapa > .Fita {
+    width: 65px;
+    height: 19px;
+    top: -10px;
+    background: repeating-linear-gradient(
+        60deg,
+        var(--cor-fita) 0 8px,
+        #FFFFFF40 8px 10px
+    );
+    transform: translateX(-50%) rotate(-5deg);
+}
+
+.Encomenda-Etapa:nth-child(2) > .Fita {
+    transform: translateX(-50%) rotate(5deg);
+}
+
+/* Numeração */
+
+.Encomenda-Numero {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--verde-principal);
+}
+
+/* Textos dos bilhetes */
+
+.Encomenda-Etapa-Texto {
+    min-width: 0;
+}
+
+.Encomenda-Etapa h4 {
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--verde-escuro);
+    margin: 0 0 4px;
+}
+
+.Encomenda-Etapa p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #52635C;
+    margin: 0;
+}
+
+/* Ícones */
+
+.Encomenda-Etapa-Icone {
+    font-size: 23px;
+    color: var(--verde-principal);
+}
+
+
+/* =========================================
+              SETAS DECORATIVAS
+========================================= */
+
+.Encomenda-Seta {
+    position: absolute;
+    width: 43px;
+    height: 48px;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.Encomenda-Seta path {
+    fill: none;
+    stroke: var(--verde-principal);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 4 4;
+}
+
+.Encomenda-Seta-Direita {
+    right: -32px;
+    bottom: -35px;
+}
+
+.Encomenda-Seta-Esquerda {
+    left: -32px;
+    bottom: -35px;
+}
+
+
+/* =========================================
+               FRASE ARTÍSTICA
+========================================= */
+
+#Encomenda-Textos > .Encomenda-Frase {
+    margin: 22px 0 0;
+    text-align: center;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--verde-principal);
+}
+
+.Encomenda-Frase i {
+    display: inline-block;
+    color: var(--rosa);
+    margin-left: 5px;
+    transform: rotate(12deg);
+}
+
+
+/* =========================================
+             PAPEL DO FORMULÁRIO
+========================================= */
+
+#Encomenda-Formulario {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    padding: 25px;
+    margin: 12px auto;
+    box-sizing: border-box;
+}
+
+/* Fita superior */
+
+#Encomenda-Formulario > .Fita {
+    width: 95px;
+    height: 27px;
+    top: -13px;
+}
+
+/* Título */
+
+#Encomenda-Formulario > h2 {
+    text-align: center;
+    font-size: clamp(24px, 2.5vw, 30px);
+    line-height: 1.2;
+    color: var(--verde-escuro);
+    margin: 0 0 6px;
+}
+
+#Encomenda-Formulario > h2 strong {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    color: var(--verde-principal);
+}
+
+/* Subtítulo */
+
+#Encomenda-Formulario > p {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--texto-secundario);
+    margin: 0 0 18px;
+}
+
+
+/* =========================================
+            CAMPOS DO FORMULÁRIO
+========================================= */
+
+#Encomenda-Forms {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Duas colunas no computador */
+
+.Encomenda-Campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.Encomenda-Campo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+
+/* Etiquetas */
+
+#Encomenda-Forms label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde-escuro);
+    margin: 0;
+}
+
+/* Inputs, select e textarea */
+
+#Encomenda-Forms input:not([type="file"]),
+#Encomenda-Forms select,
+#Encomenda-Forms textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: #EDF4E8;
+    border: 1px solid #CDDCC7;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--verde-escuro);
+    outline: none;
+    transition: border-color 0.3s ease,
+                background-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#Encomenda-Forms input::placeholder,
+#Encomenda-Forms textarea::placeholder {
+    color: #64766F;
+}
+
+/* Campo selecionado */
+
+#Encomenda-Forms input:not([type="file"]):focus,
+#Encomenda-Forms select:focus,
+#Encomenda-Forms textarea:focus {
+    border-color: var(--verde-principal);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px #176B4715;
+}
+
+/* Descrição */
+
+#Encomenda-Forms textarea {
+    min-height: 80px;
+    height: 80px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+
+/* =========================================
+            ANEXOS DE REFERÊNCIA
+========================================= */
+
+#Encomenda-Imagens {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.Encomenda-Anexo {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #E6F1E2;
+    border: 1.5px dashed #A9C69B;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.Encomenda-Anexo:hover,
+.Encomenda-Anexo.arrastando {
+    border-color: var(--verde-principal);
+    background-color: #DDECD7;
+}
+
+/* Toda a área funciona como botão */
+
+#Encomenda-Forms .Anexo-Botao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 58px;
+    padding: 9px 12px;
+    margin: 0;
+    box-sizing: border-box;
+    background: transparent;
+    color: var(--verde-principal);
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Ícone de imagem */
+
+.Anexo-Icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #CDE3C4;
+    color: var(--verde-principal);
+    font-size: 17px;
+}
+
+/* Textos do anexo */
+
+.Anexo-Textos {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 3px;
+}
+
+.Anexo-Textos strong {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.Anexo-Textos small {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #52635C;
+}
+
+.Anexo-Adicionar {
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--verde-principal);
+}
+
+/* Input de arquivo visualmente oculto */
+
+#referencias {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.Encomenda-Anexo:focus-within {
+    outline: 2px solid var(--verde-principal);
+    outline-offset: 3px;
+}
+
+/* Contador e mensagens */
+
+#Anexo-Contador {
+    font-size: 10px;
+    color: var(--texto-secundario);
+    margin: 5px 0 0;
+    text-align: right;
+}
+
+#Anexo-Erro {
+    font-size: 12px;
+    color: #B83232;
+    margin: 6px 0;
+}
+
+#Anexo-Erro:empty,
+#Anexo-Previa:empty {
+    display: none;
+}
+
+/* Miniaturas */
+
+#Anexo-Previa {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.Anexo-Imagem {
+    position: relative;
+    min-width: 0;
+    max-width: 85px;
+}
+
+.Anexo-Imagem img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Remover imagem */
+
+#Encomenda-Forms .Anexo-Remover {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #153029;
+    color: #FFFFFF;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#Encomenda-Forms .Anexo-Remover:hover {
+    background-color: #B83232;
+}
+
+
+/* =========================================
+               BOTÃO DE ENVIO
+========================================= */
+
+#Encomenda-Forms button[type="submit"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    background-color: var(--verde-principal);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #176B4720;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+#Encomenda-Forms button[type="submit"] i {
+    transition: transform 0.3s ease;
+}
+
+#Encomenda-Forms button[type="submit"]:hover {
+    background-color: #125537;
+}
+
+#Encomenda-Forms button[type="submit"]:hover i {
+    transform: translate(3px, -2px);
+}
+
+#Encomenda-Forms button:focus-visible {
+    outline: 2px solid var(--verde-principal);
+    outline-offset: 3px;
+}
+
+#Encomenda-Forms button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+             RESPONSIVIDADE — TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    #Encomenda {
+        gap: 30px;
+        padding: 50px 5%;
+    }
+
+    #Encomenda-Formulario {
+        padding: 20px;
+    }
+
+    #Encomenda-Etapas {
+        padding: 8px 10px;
+    }
+
+    .Encomenda-Etapa {
+        gap: 8px;
+        padding: 14px 10px;
+    }
+
+    .Encomenda-Numero {
+        font-size: 23px;
+    }
+
+    .Encomenda-Etapa-Icone {
+        font-size: 19px;
+    }
+
+    .Encomenda-Etapa h4 {
+        font-size: 13px;
+    }
+
+    .Encomenda-Etapa p {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+            RESPONSIVIDADE — CELULAR
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* Estrutura geral */
+
+    #Encomenda {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 32px 6%;
+    }
+
+    #Encomenda-Textos {
+        max-width: 540px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    /* Etiqueta */
+
+    #Encomenda-Textos > small {
+        padding: 6px 10px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    /* Título */
+
+    #Encomenda-Textos > h2 {
+        font-size: clamp(24px, 5vw, 29px);
+        line-height: 1.2;
+        margin: 10px 0 7px;
+    }
+
+    #Encomenda-Textos > h2 strong::after {
+        height: 6px;
+    }
+
+    /* Retira os textos longos */
+
+    #Encomenda-Textos > .Encomenda-Introducao,
+    .Encomenda-Subtitulo {
+        display: none;
+    }
+
+    /* Frase curta acima dos cards */
+
+    #Encomenda-Textos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #Encomenda-Textos > .Encomenda-Frase {
+        order: 1;
+        font-size: 12px;
+        margin: 0 0 17px;
+    }
+
+    /* Três mini cards lado a lado */
+
+    #Encomenda-Etapas {
+        order: 2;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        max-width: 420px;
+        padding: 0;
+        margin: 0 auto;
+    }
+
+    .Encomenda-Etapa {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+        height: 100%;
+        min-height: 76px;
+        padding: 10px 5px 8px;
+        text-align: center;
+        transform: none;
+        border-radius: 5px;
+    }
+
+    .Encomenda-Etapa:hover {
+        transform: none;
+    }
+
+    /* Fitas menores */
+
+    .Encomenda-Etapa > .Fita {
+        width: 34px;
+        height: 11px;
+        top: -6px;
+    }
+
+    /* Ícones compactos */
+
+    .Encomenda-Etapa-Icone {
+        order: -1;
+        font-size: 20px;
+    }
+
+    .Encomenda-Numero {
+        font-size: 11px;
+    }
+
+    .Encomenda-Etapa h4 {
+        font-size: 11px;
+        line-height: 1.3;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Retira descrições e decorações */
+
+    .Encomenda-Etapa p,
+    .Encomenda-Seta,
+    #Encomenda-Etapas > .Brilho {
+        display: none;
+    }
+
+    /* Prancheta compacta */
+
+    #Encomenda-Formulario {
+        width: 100%;
+        max-width: 500px;
+        padding: 18px 14px 14px;
+        margin: 8px auto;
+    }
+
+    #Encomenda-Formulario::before {
+        transform: rotate(1deg);
+    }
+
+    #Encomenda-Formulario::after {
+        transform: rotate(-1deg);
+    }
+
+    #Encomenda-Formulario > .Fita {
+        width: 65px;
+        height: 20px;
+        top: -10px;
+    }
+
+    #Encomenda-Formulario > h2 {
+        font-size: 23px;
+        margin-bottom: 12px;
+    }
+
+    #Encomenda-Formulario > p {
+        display: none;
+    }
+
+    /* Formulário */
+
+    #Encomenda-Forms {
+        gap: 10px;
+    }
+
+    .Encomenda-Campos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    /* Nome e e-mail ocupam a linha inteira */
+
+    .Encomenda-Campos > .Encomenda-Campo:nth-child(1),
+    .Encomenda-Campos > .Encomenda-Campo:nth-child(2) {
+        grid-column: 1 / -1;
+    }
+
+    .Encomenda-Campo {
+        gap: 4px;
+    }
+
+    #Encomenda-Forms label {
+        font-size: 12px;
+    }
+
+    #Encomenda-Forms input:not([type="file"]),
+    #Encomenda-Forms select,
+    #Encomenda-Forms textarea {
+        min-height: 44px;
+        padding: 8px;
+        font-size: 16px;
+    }
+
+    /* Descrição menor */
+
+    #Encomenda-Forms textarea {
+        min-height: 75px;
+        height: 75px;
+    }
+
+    /* Anexo em formato de faixa */
+
+    #Encomenda-Forms .Anexo-Botao {
+        min-height: 52px;
+        padding: 7px 9px;
+        gap: 8px;
+    }
+
+    .Anexo-Icone {
+        width: 29px;
+        height: 29px;
+        font-size: 15px;
+    }
+
+    .Anexo-Textos strong {
+        font-size: 12px;
+    }
+
+    .Anexo-Textos small {
+        font-size: 10px;
+    }
+
+    #Anexo-Contador {
+        font-size: 10px;
+        margin-top: 4px;
+    }
+
+    /* Botão de envio */
+
+    #Encomenda-Forms button[type="submit"] {
+        min-height: 44px;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+             CELULARES MUITO ESTREITOS
+========================================= */
+
+@media (max-width: 380px) {
+
+    #Encomenda {
+        padding: 28px 5%;
+    }
+
+    #Encomenda-Formulario {
+        padding: 16px 12px 12px;
+    }
+
+    #Encomenda-Textos > h2 {
+        font-size: 24px;
+    }
+
+    #Encomenda-Formulario > h2 {
+        font-size: 21px;
+    }
+
+    #Encomenda-Etapas {
+        gap: 6px;
+    }
+
+    .Encomenda-Etapa h4 {
+        font-size: 10px;
+    }
+
+    /* Evita campos apertados demais */
+
+    .Encomenda-Campos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* =========================================
+               ALTO CONTRASTE
+========================================= */
+
+body.alto-contraste .Encomenda-Etapa,
+body.alto-contraste .Encomenda-Anexo,
+body.alto-contraste #Encomenda-Formulario {
+    background-color: #000000;
+    border: 1px solid #FFFFFF;
+}
+
+body.alto-contraste #Encomenda h2,
+body.alto-contraste #Encomenda h3,
+body.alto-contraste #Encomenda h4,
+body.alto-contraste #Encomenda p,
+body.alto-contraste #Encomenda strong,
+body.alto-contraste #Encomenda label,
+body.alto-contraste #Encomenda small,
+body.alto-contraste .Encomenda-Numero,
+body.alto-contraste .Encomenda-Etapa-Icone,
+body.alto-contraste .Anexo-Adicionar {
+    color: #FFFFFF;
+}
+
+body.alto-contraste #Encomenda-Textos > small,
+body.alto-contraste .Anexo-Icone {
+    background-color: #000000;
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+}
+
+body.alto-contraste #Encomenda-Forms input:not([type="file"]),
+body.alto-contraste #Encomenda-Forms select,
+body.alto-contraste #Encomenda-Forms textarea {
+    background-color: #000000;
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+body.alto-contraste #Encomenda-Forms input::placeholder,
+body.alto-contraste #Encomenda-Forms textarea::placeholder {
+    color: #DDDDDD;
+}
+
+body.alto-contraste #Encomenda-Forms button[type="submit"] {
+    background-color: #FFFF00;
+    color: #000000;
+}
+
+body.alto-contraste #Encomenda-Textos > h2 strong::after,
+body.alto-contraste .Encomenda-Seta {
+    display: none;
+}
+
+
+/* =========================================
+             REDUÇÃO DE MOVIMENTOS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #Encomenda *,
+    #Encomenda *::before,
+    #Encomenda *::after {
+        animation: none;
+        transition: none;
+    }
+
+    .Encomenda-Etapa:hover {
+        transform: rotate(var(--inclinacao));
+    }
+
+    #Encomenda-Forms button[type="submit"]:hover i {
+        transform: none;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+
+    .Encomenda-Etapa:hover {
+        transform: none;
+    }
+
+}
+
+/* ==========================================
+          CONTATO E RODAPÉ MINIMALISTA
+========================================== */
+
+footer#Contato {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 30px 10% 20px;
+    background-color: #0D4935;
+    color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+/* Linha colorida superior */
+
+footer#Contato::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        to right,
+        var(--verde-claro),
+        var(--amarelo),
+        var(--rosa),
+        var(--lilas),
+        var(--azul),
+        var(--laranja)
+    );
+}
+
+#Rodape {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+              PARTE SUPERIOR
+========================================== */
+
+#Rodape-Superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding-bottom: 22px;
+}
+
+
+/* LOGO E IDENTIDADE DA ARTISTA */
+
+#Rodape-Texto {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.Rodape-Logo {
+    display: block;
+    width: 48px;
+    height: 48px;
+    max-width: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    padding: 4px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.Rodape-Logo:hover {
+    transform: rotate(-6deg) scale(1.05);
+}
+
+#Rodape-Texto h3 {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 4px;
+}
+
+#Rodape-Texto p {
+    color: var(--verde-pastel);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+
+/* ==========================================
+              BRILHOS DECORATIVOS
+========================================== */
+
+#Rodape-Texto::before,
+#Rodape-Texto::after {
+    content: "✦";
+    position: absolute;
+    pointer-events: none;
+    line-height: 1;
+    animation: BrilhoFlutuar 5s ease-in-out infinite;
+}
+
+#Rodape-Texto::before {
+    top: -5px;
+    right: -20px;
+    font-size: 16px;
+    color: var(--amarelo);
+}
+
+#Rodape-Texto::after {
+    top: 12px;
+    right: -30px;
+    font-size: 10px;
+    color: var(--lilas);
+    animation-delay: 1s;
+}
+
+
+/* ==========================================
+               REDES SOCIAIS
+========================================== */
+
+#Rodape-Redes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+#Rodape-Redes a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #C8DEBB70;
+    border-radius: 50%;
+
+    color: var(--verde-pastel);
+    background-color: transparent;
+    text-decoration: none;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+#Rodape-Redes i {
+    font-size: 19px;
+    line-height: 1;
+}
+
+#Rodape-Redes a:hover,
+#Rodape-Redes a:focus-visible {
+    transform: translateY(-4px);
+    border-color: transparent;
+}
+
+
+/* WhatsApp */
+
+#Rodape-Redes a:nth-child(1):hover,
+#Rodape-Redes a:nth-child(1):focus-visible {
+    background-color: #25D366;
+    color: #153029;
+    box-shadow: 0 4px 15px #25D36640;
+}
+
+
+/* Instagram */
+
+#Rodape-Redes a:nth-child(2):hover,
+#Rodape-Redes a:nth-child(2):focus-visible {
+    background: linear-gradient(
+        135deg,
+        #833AB4,
+        #C13584,
+        #E1306C,
+        #F77737
+    );
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px #E1306C40;
+}
+
+
+/* E-mail */
+
+#Rodape-Redes a:nth-child(3):hover,
+#Rodape-Redes a:nth-child(3):focus-visible {
+    background-color: var(--amarelo);
+    color: var(--verde-escuro);
+    box-shadow: 0 4px 15px #F9CF5340;
+}
+
+
+/* ==========================================
+              MENU DE NAVEGAÇÃO
+========================================== */
+
+#Rodape-menu {
+    padding: 5px 0 22px;
+}
+
+#Rodape-menu .Rodape-Links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#Rodape-menu a {
+    position: relative;
+    display: inline-block;
+    color: #E3EDE5;
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+
+/* Pincelada amarela nos links */
+
+#Rodape-menu a::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--amarelo);
+    border-radius: 60% 25% 45% 30%;
+    transform: scaleX(0) rotate(-3deg);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+#Rodape-menu a:hover,
+#Rodape-menu a:focus-visible {
+    color: var(--amarelo);
+}
+
+#Rodape-menu a:hover::after,
+#Rodape-menu a:focus-visible::after {
+    transform: scaleX(1) rotate(-3deg);
+}
+
+
+/* ==========================================
+           DIREITOS AUTORAIS E CRÉDITOS
+========================================== */
+
+#Rodape-Inferior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-top: 1px solid #FFFFFF25;
+    padding-top: 16px;
+}
+
+#Rodape-Inferior p {
+    color: var(--verde-pastel);
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+#Rodape-Inferior strong {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+       RESPONSIVIDADE DO RODAPÉ - TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+
+    footer#Contato {
+        width: 100%;
+        margin: 0;
+        padding: 25px 6% 20px;
+    }
+
+    #Rodape-Superior {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding-bottom: 18px;
+    }
+
+    #Rodape-Texto {
+        justify-content: center;
+        max-width: 100%;
+    }
+
+    #Rodape-menu .Rodape-Links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+    }
+
+    #Rodape-Inferior {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 5px;
+        padding-top: 14px;
+    }
+
+}
+
+
+/* ==========================================
+       RESPONSIVIDADE DO RODAPÉ - CELULAR
+========================================== */
+
+@media (max-width: 600px) {
+
+    footer#Contato {
+        width: 100%;
+        margin: 0;
+        padding: 22px 6% 24px;
+    }
+
+    footer#Contato::before {
+        height: 3px;
+    }
+
+    #Rodape {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    #Rodape-Superior {
+        gap: 14px;
+        padding-bottom: 16px;
+    }
+
+    #Rodape-Texto {
+        gap: 10px;
+        text-align: left;
+    }
+
+    .Rodape-Logo {
+        width: 40px;
+        height: 40px;
+        max-width: 40px;
+        flex-shrink: 0;
+        padding: 3px;
+        background-color: #FFFFFF;
+    }
+
+    #Rodape-Texto h3 {
+        font-size: 16px;
+        margin-bottom: 3px;
+        line-height: 1.3;
+    }
+
+    #Rodape-Texto p {
+        font-size: 10px;
+        letter-spacing: 0.3px;
+    }
+
+    /* Brilhos decorativos */
+
+    #Rodape-Texto::before {
+        font-size: 12px;
+        right: -12px;
+        top: -5px;
+    }
+
+    #Rodape-Texto::after {
+        display: none;
+    }
+
+    /* Redes sociais */
+
+    #Rodape-Redes {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    #Rodape-Redes a {
+        width: 44px;
+        height: 44px;
+        background-color: #FFFFFF12;
+        border: 1px solid #C8DEBB70;
+    }
+
+    #Rodape-Redes i {
+        font-size: 18px;
+    }
+
+    /* Esconder menu no celular */
+
+    #Rodape-menu {
+        display: none;
+    }
+
+    /* Direitos autorais e créditos */
+
+    #Rodape-Inferior {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 5px;
+        padding-top: 14px;
+        padding-inline: 40px;
+    }
+
+    #Rodape-Inferior p {
+        font-size: 11px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+}
+
+/* ==========================================
+                ACESSIBILIDADE
+========================================== */
+
+#Rodape a:focus-visible {
+    outline: 2px solid var(--amarelo);
+    outline-offset: 4px;
+}
+
+
+/* ALTO CONTRASTE */
+
+body.alto-contraste footer#Contato {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+body.alto-contraste footer#Contato::before {
+    background: #FFFFFF;
+}
+
+body.alto-contraste #Rodape-Texto::before,
+body.alto-contraste #Rodape-Texto::after {
+    display: none;
+}
+
+body.alto-contraste #Rodape p,
+body.alto-contraste #Rodape h3,
+body.alto-contraste #Rodape strong {
+    color: #FFFFFF;
+}
+
+body.alto-contraste #Rodape a {
+    color: #FFFF00 !important;
+}
+
+body.alto-contraste #Rodape-Redes a {
+    background: #000000;
+    border: 1px solid #FFFFFF;
+    box-shadow: none;
+}
+
+body.alto-contraste #Rodape-Redes a:hover,
+body.alto-contraste #Rodape-Redes a:focus-visible {
+    background: #FFFFFF;
+    color: #000000 !important;
+}
+
+body.alto-contraste #Rodape-Inferior {
+    border-top-color: #FFFFFF;
+}
+
+
+/* MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #Rodape *,
+    #Rodape *::before,
+    #Rodape *::after {
+        animation: none;
+        transition: none;
+    }
+
+    #Rodape-Texto::before,
+    #Rodape-Texto::after {
+        animation: none;
+    }
+
+    #Rodape-Redes a:hover,
+    #Rodape-Redes a:focus-visible,
+    .Rodape-Logo:hover {
+        transform: none;
+    }
+
+}
+
+/* =====================================
+     SOBRE - DECORAÇÕES ARTÍSTICAS
+===================================== */
+/* Organização do bloco de texto */
+#Sobre-Textos {
+    position: relative;
+    isolation: isolate;
+    flex: 1;
+    min-width: 0;
+    padding: 45px;
+    box-sizing: border-box;
+}
+/* Paleta de tinta com pincel */
+.Sobre-Paleta {
+    position: absolute;
+    width: 160px;
+    height: auto;
+    bottom: -40px;
+    right: -35px;
+    transform: rotate(-12deg);
+    filter: drop-shadow(0 8px 10px #15302920);
+    pointer-events: none;
+    z-index: 4;
+}
+/* Pincelada amarela na palavra artista */
+#Sobre-Textos h2 strong {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+}
+#Sobre-Textos h2 strong::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: -5px;
+    right: -5px;
+    height: 13px;
+    background-color: #F9CF53;
+    border-radius: 40% 15% 35% 20%;
+    transform: rotate(-3deg);
+    z-index: -1;
+}
+/* Etiqueta Por trás das cores */
+#Sobre-Textos small {
+    display: inline-block;
+    background-color: #FCE9A5;
+    color: var(--verde-principal);
+    padding: 10px 16px;
+    border-radius: 30px;
+}
+/* Moldura verde atrás da fotografia */
+#Sobre-Imagem {
+    position: relative;
+    isolation: isolate;
+}
+#Sobre-Imagem::before {
+    content: "";
+    position: absolute;
+    inset: 5px 12px -5px -15px;
+    background-color: #83B65B;
+    border-radius: 48% 52% 43% 57% / 52% 43% 57% 48%;
+    transform: rotate(-7deg);
+    z-index: -1;
+}
+/* =====================================
+     SOBRE - RESPONSIVIDADE
+===================================== */
+@media (max-width: 768px) {
+    #Sobre {
+        flex-direction: column;
+        gap: 60px;
+        padding: 70px 8%;
+    }
+    #Sobre-Imagem {
+        width: 80%;
+        max-width: 350px;
+    }
+    #Sobre-Textos {
+        width: 100%;
+        padding: 30px 22px 65px;
+    }
+    .Sobre-Paleta {
+        width: 100px;
+        bottom: -20px;
+        right: -10px;
+    }
+}
+#Sobre {
+    overflow: hidden;
+}
+/* Etiqueta amarela do portfólio */
+#Galeria > article:first-child small {
+    display: inline-block;
+    background-color: #FCE9A5;
+    padding: 10px 20px;
+    border-radius: 30px;
+}
+/* Pincelada amarela no título */
+#Galeria h2 strong {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+}
+#Galeria h2 strong::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: -3%;
+    width: 106%;
+    height: 12px;
+    background-color: #F5C84C;
+    border-radius: 45% 15% 35% 20%;
+    transform: rotate(-3deg);
+    z-index: -1;
+}
+/* Melhorar a leitura da descrição */
+#Galeria > article:first-child p {
+    color: #435C50;
+}
+/* Fundo artístico contínuo da página */
+body {
+    background-color: #F2F7ED;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(242, 247, 237, 0.15) 0%,
+            rgba(242, 247, 237, 0.75) 20%,
+            rgba(242, 247, 237, 0.95) 35%,
+            rgba(242, 247, 237, 0.95) 65%,
+            rgba(242, 247, 237, 0.75) 80%,
+            rgba(242, 247, 237, 0.15) 100%
+        ),
+        url('../img/Moldura Vibrante de Salpicos Coloridos.png');
+    background-size: 100% 100%, 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat, repeat-y;
+}
+
+/* Remover os fundos individuais das seções */
+#Fundo-Artistico,
+#Inicio,
+#Sobre,
+#Galeria,
+#Encomenda {
+    background: transparent;
+}
+
+/* ==================================================
+     01. FILTRAGEM DO PORTFÓLIO
+================================================== */
+#Galeria-Menu .categoria-oculta {
+    display: none !important;
+}
+#Galeria-Menu li {
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+#Galeria-Menu li.ativo {
+    background-color: #176B47;
+    color: #FFFFFF;
+    border-color: #176B47;
+}
+#Galeria-Menu li.ativo::before {
+    background-color: #FFFFFF;
+}
+#Galeria-Menu img {
+    cursor: zoom-in;
+}
+#Galeria-Vazia {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #64766F;
+    font-size: 18px;
+}
+#Galeria-Vazia[hidden] {
+    display: none;
+}
+/* ==================================================
+     02. MODAL DE VISUALIZAÇÃO DAS OBRAS
+================================================== */
+body.modal-aberto {
+    overflow: hidden;
+}
+#Modal-Galeria {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 60px 80px;
+    border: none;
+    background: rgba(12, 25, 20, 0.96);
+    color: #FFFFFF;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+#Modal-Galeria[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#Modal-Galeria::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+#Modal-Conteudo {
+    width: fit-content;
+    max-width: 100%;
+    text-align: center;
+}
+#Modal-Imagem {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 12px;
+}
+#Modal-Titulo {
+    margin-top: 18px;
+    font-size: 24px;
+    color: #FFFFFF;
+}
+#Modal-Categoria {
+    margin-top: 5px;
+    color: #DCEACD;
+}
+#Modal-Contador {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #DCEACD;
+}
+/* ==================================================
+     03. BOTÕES DO MODAL
+================================================== */
+#Modal-Galeria button {
+    position: fixed;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+#Modal-Galeria button:hover {
+    background-color: #176B47;
+}
+#Modal-Galeria button[hidden] {
+    display: none;
+}
+#Modal-Fechar {
+    top: 20px;
+    right: 20px;
+}
+#Modal-Anterior {
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+}
+#Modal-Proximo {
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+/* ==================================================
+     05. ALTO CONTRASTE
+================================================== */
+body.alto-contraste {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+}
+body.alto-contraste *:not(img):not(svg):not(path) {
+    color: #FFFFFF !important;
+    background-color: #000000 !important;
+    background-image: none !important;
+    border-color: #FFFFFF !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+body.alto-contraste a,
+body.alto-contraste button {
+    color: #FFFF00 !important;
+}
+body.alto-contraste input,
+body.alto-contraste select,
+body.alto-contraste textarea {
+    border: 1px solid #FFFFFF !important;
+}
+body.alto-contraste input::placeholder,
+body.alto-contraste textarea::placeholder {
+    color: #DDDDDD !important;
+}
+body.alto-contraste #Galeria-Menu li.ativo {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+}
+body.alto-contraste #Galeria-Menu li.ativo::before {
+    background-color: #000000 !important;
+}
+/* ==================================================
+     06. MENSAGENS DO FORMULÁRIO
+================================================== */
+#Formulario-Mensagem {
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    border-radius: 10px;
+}
+#Formulario-Mensagem:empty {
+    display: none;
+}
+#Formulario-Mensagem.mensagem-sucesso {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #E6F1E2;
+    color: #176B47;
+    border: 1px solid #A8C69A;
+}
+#Formulario-Mensagem.mensagem-erro {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #FDE8E8;
+    color: #A12626;
+    border: 1px solid #E7B4B4;
+}
+#Encomenda-Forms button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+/* ==================================================
+     07. BOTÃO VOLTAR AO TOPO
+================================================== */
+#Voltar-Topo {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #176B47;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+}
+#Voltar-Topo.visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+#Voltar-Topo:hover {
+    background-color: #104735;
+}
+/* ==================================================
+     08. DESTAQUE DA SEÇÃO ATUAL NO MENU
+================================================== */
+#Menu .Menu-Botoes li:not(#Menu-Botoes-Encomenda) a.secao-ativa {
+    color: var(--amarelo);
+    text-decoration: none;
+}
+/* ==================================================
+     09. ANIMAÇÕES AO ROLAR A PÁGINA
+================================================== */
+.animar-entrada {
+    opacity: 0;
+    translate: 0 25px;
+    transition:
+        opacity 0.65s ease,
+        translate 0.65s ease;
+}
+.animar-entrada.revelado {
+    opacity: 1;
+    translate: 0 0;
+}
+/* ==================================================
+     10. ACESSIBILIDADE PELO TECLADO
+================================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid #176B47;
+    outline-offset: 4px;
+}
+body.alto-contraste :focus-visible {
+    outline-color: #FFFF00 !important;
+}
+/* ==================================================
+     11. RESPONSIVIDADE DAS NOVAS FUNCIONALIDADES
+================================================== */
+@media (max-width: 768px) {
+    #Modal-Galeria {
+        padding: 60px 45px;
+    }
+    #Modal-Imagem {
+        max-height: 65vh;
+    }
+    #Modal-Galeria button {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+    #Modal-Anterior {
+        left: 5px;
+    }
+    #Modal-Proximo {
+        right: 5px;
+    }
+    #Modal-Titulo {
+        font-size: 19px;
+    }
+    #Voltar-Topo {
+        bottom: 20px;
+        right: 15px;
+        width: 42px;
+        height: 42px;
+    }
+}
+/* ==================================================
+     12. RESPEITAR PREFERÊNCIA POR MENOS ANIMAÇÕES
+================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+    .animar-entrada {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+    #Voltar-Topo {
+        transition: none;
+    }
+}
+
+/* ==========================================
+     DESCRIÇÃO DAS OBRAS NO MODAL
+========================================== */
+
+#Modal-Descricao {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #D1DCD3;
+    text-align: center;
+    max-width: 650px;
+    margin: 12px auto 18px;
+    padding: 0 15px;
+}
+
+#Modal-Descricao[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #Modal-Descricao {
+        font-size: 13px;
+        line-height: 1.6;
+        padding: 0 10px;
+    }
+}
+
+/* ORGANIZAÇÃO INDIVIDUAL DOS CARDS */
+
+/* As categorias são apenas agrupadores */
+#Galeria-Menu > div[data-categoria] {
+    display: contents;
+}
+
+/* Cada obra é um card independente */
+#Galeria-Menu > div[data-categoria] > div[data-descricao] {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    padding: 16px;
+    background-color: #FAF9F4;
+    border: 1px solid #DDE5D8;
+    border-radius: 8px 30px 8px 8px;
+    box-sizing: border-box;
+}
+
+/* Preservar os filtros */
+#Galeria-Menu > div[data-categoria].categoria-oculta {
+    display: none !important;
+}
+
+/* ========================================
+   HERO - GALERIA ARTÍSTICA ANIMADA
+======================================== */
+
+#Inicio-Imagem {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 560px;
+    height: 520px;
+    aspect-ratio: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+/* Fundo orgânico verde claro */
+
+#Inicio-Imagem::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 8% 6%;
+    background: #C8DEBB;
+    border-radius: 45% 20% 35% 25%;
+    transform: rotate(-8deg);
+    opacity: 1;
+    z-index: -2;
+}
+
+/* Fundo orgânico verde escuro */
+
+#Inicio-Imagem::after {
+    content: "";
+    position: absolute;
+    inset: 20% 10% 8% 15%;
+    background: #0D4633;
+    border-radius: 25% 45% 20% 40%;
+    transform: rotate(12deg);
+    opacity: 1;
+    z-index: -1;
+}
+
+/* ========================================
+   GALERIA E COLUNAS
+======================================== */
+
+.Hero-Galeria {
+    position: relative;
+    display: flex;
+    gap: 24px;
+    width: 95%;
+    height: 100%;
+    padding: 0 22px;
+    overflow: hidden;
+    background: transparent;
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 3%,
+        black 97%,
+        transparent 100%
+);
+}
+
+.Hero-Coluna {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Inclinação das colunas */
+
+.Hero-Coluna-Subindo {
+    transform: rotate(-5deg);
+}
+
+.Hero-Coluna-Descendo {
+    transform: rotate(5deg);
+}
+
+.Hero-Trilha {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-bottom: 26px;
+}
+
+/* ========================================
+   FOTOGRAFIAS ESTILO POLAROID
+======================================== */
+
+.Hero-Polaroid {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 100%;
+    padding: 8px 8px 12px;
+    background: #FFFDF5;
+    border: 1px solid #E5E1D5;
+    border-radius: 5px;
+    box-sizing: border-box;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(21, 48, 41, 0.15);
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+/* Fotografias */
+
+#Inicio-Imagem .Hero-Trilha .Hero-Polaroid img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    border: none;
+    border-radius: 2px;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Legendas */
+
+.Hero-Polaroid span {
+    display: block;
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #176B47;
+    text-align: center;
+}
+
+/* Fitas adesivas */
+
+.Hero-Polaroid::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 65px;
+    height: 22px;
+    background: repeating-linear-gradient(
+        55deg,
+        #F5C84C 0px,
+        #F5C84C 7px,
+        #FFF0B3 7px,
+        #FFF0B3 8px
+    );
+    transform: translateX(-50%) rotate(-7deg);
+    z-index: 2;
+    opacity: 0.95;
+}
+
+/* Alternar a cor das fitas */
+
+.Hero-Polaroid:nth-child(even)::before {
+    background: repeating-linear-gradient(
+        55deg,
+        #B591DB 0px,
+        #B591DB 7px,
+        #E9D9F5 7px,
+        #E9D9F5 8px
+    );
+    transform: translateX(-50%) rotate(7deg);
+}
+
+/* Destaque ao passar o mouse */
+
+.Hero-Polaroid:hover,
+.Hero-Polaroid:focus-visible {
+    transform: scale(1.04) rotate(2deg);
+    box-shadow: 0 15px 30px rgba(21, 48, 41, 0.25);
+    z-index: 3;
+}
+
+/* ========================================
+   MOVIMENTO INFINITO
+======================================== */
+
+.Hero-Coluna-Subindo .Hero-Trilha {
+    animation: HeroSubir 32s linear infinite;
+}
+
+.Hero-Coluna-Descendo .Hero-Trilha {
+    animation: HeroDescer 38s linear infinite;
+}
+
+@keyframes HeroSubir {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+@keyframes HeroDescer {
+    from {
+        transform: translateY(-50%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+.Hero-Galeria:hover .Hero-Trilha,
+.Hero-Galeria:focus-within .Hero-Trilha {
+    animation-play-state: paused;
+}
+
+/* ========================================
+   BRILHOS COLORIDOS
+======================================== */
+
+/* Brilhinhos pulsando e girando */
+
+@keyframes BrilhoFlutuar {
+
+    0%, 100% {
+        transform: translateY(0) scale(0.9) rotate(0deg);
+        opacity: 0.8;
+    }
+
+    25% {
+        transform: translateY(-6px) scale(1.05) rotate(5deg);
+        opacity: 0.95;
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.15) rotate(0deg);
+        opacity: 1;
+    }
+
+    75% {
+        transform: translateY(-6px) scale(1.05) rotate(-5deg);
+        opacity: 0.95;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    #Inicio-Imagem {
+        max-width: 450px;
+        height: 420px;
+        margin: 30px auto 0;
+    }
+
+    .Hero-Galeria {
+        gap: 18px;
+        padding: 0 18px;
+    }
+
+    .Hero-Trilha {
+        gap: 20px;
+        padding-bottom: 20px;
+    }
+
+    #Inicio-Imagem .Hero-Trilha img {
+        height: 190px;
+        border-width: 6px;
+        border-bottom-width: 20px;
+    }
+
+    #Inicio-Imagem .Brilho {
+        --brilho-limite: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #Inicio-Imagem {
+        height: 340px;
+    }
+
+    .Hero-Galeria {
+        gap: 14px;
+        padding: 0 12px;
+    }
+
+    #Inicio-Imagem .Hero-Trilha img {
+        height: 150px;
+        border-width: 5px;
+        border-bottom-width: 18px;
+    }
+
+    #Inicio-Imagem .Brilho {
+        --brilho-limite: 22px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .Hero-Trilha,
+    .Brilho {
+        animation: none !important;
+    }
+
+    .Hero-Coluna {
+        transform: none;
+        overflow-y: auto;
+    }
+}
+/* BOTÃO DE PAUSAR ANIMAÇÃO */
+
+#Hero-Pausar {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 10;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #C8DEBB;
+    border-radius: 50%;
+    background: #FAF9F4;
+    color: #176B47;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(21, 48, 41, 0.12);
+    transition: 0.3s ease;
+}
+
+#Hero-Pausar:hover {
+    background: #176B47;
+    color: white;
+}
+
+#Inicio-Imagem.Hero-Pausado .Hero-Trilha,
+#Inicio-Imagem.Hero-Pausado .Brilho {
+    animation-play-state: paused;
+}
+
+/* ==================================================
+   CARROSSEL DE OBRAS
+================================================== */
+
+.Carrossel-Obra {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 6px 30px 6px 6px;
+    background: #E8EFE3;
+}
+
+#Galeria-Menu .Carrossel-Obra img,
+#Galeria-Menu .Carrossel-Obra video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.Carrossel-Obra video {
+    object-fit: contain !important;
+    background: #153029;
+}
+
+.Carrossel-Seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #176B47;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 3;
+    box-shadow: 0 2px 8px #00000020;
+    transition: background 0.2s, color 0.2s;
+}
+
+.Carrossel-Seta:hover {
+    background: #176B47;
+    color: #FFFFFF;
+}
+
+.Carrossel-Anterior {
+    left: 10px;
+}
+
+.Carrossel-Proximo {
+    right: 10px;
+}
+
+.Carrossel-Indicadores {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #15302980;
+    z-index: 3;
+}
+
+.Carrossel-Indicador {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #FFFFFF80;
+    cursor: pointer;
+}
+
+.Carrossel-Indicador.ativo {
+    background: #FFFFFF;
+    transform: scale(1.25);
+}
+
+.Carrossel-Obra:has(video:not([hidden]))
+.Carrossel-Indicadores {
+    bottom: 12px;
+}
+
+.Carrossel-Obra [hidden],
+#Modal-Galeria [hidden] {
+    display: none !important;
+}
+
+/* Miniaturas do modal */
+
+.Modal-Miniaturas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px auto;
+}
+
+.Modal-Miniatura {
+    width: 65px;
+    height: 65px;
+    padding: 3px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: #FFFFFF20;
+    color: #FFFFFF;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.Modal-Miniatura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.Modal-Miniatura.ativo {
+    border-color: #F5C84C;
+}
+
+.Modal-Miniatura i {
+    font-size: 28px;
+}
+
+#Modal-Video {
+    display: block;
+    max-width: 100%;
+    max-height: 55vh;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+
+    .Carrossel-Seta {
+        width: 30px;
+        height: 30px;
+        font-size: 20px;
+    }
+
+    .Modal-Miniatura {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* CORREÇÃO DAS MINIATURAS DO MODAL */
+
+#Modal-Galeria .Modal-Miniaturas {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 18px auto;
+}
+
+#Modal-Galeria .Modal-Miniatura {
+    position: static;
+    transform: none;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    padding: 3px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background: #FFFFFF20;
+    color: #FFFFFF;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+#Modal-Galeria .Modal-Miniatura img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+#Modal-Galeria .Modal-Miniatura.ativo {
+    border-color: #F5C84C;
+}
+
+#Modal-Galeria .Modal-Miniatura:hover {
+    transform: none;
+    background: #FFFFFF35;
+}
+
+#Modal-Galeria .Modal-Miniaturas[hidden] {
+    display: none !important;
+}
+
+/* PRÉVIAS DOS VÍDEOS NAS MINIATURAS */
+
+#Modal-Galeria .Modal-Miniatura {
+    position: relative;
+}
+
+#Modal-Galeria .Modal-Miniatura video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+#Modal-Galeria .Modal-Miniatura i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 22px;
+    color: #FFFFFF;
+    text-shadow: 0 2px 6px #00000080;
+    pointer-events: none;
+}
+
+/* ==========================================
+   DECORAÇÕES DA TELA INICIAL
+========================================== */
+
+#Inicio-Texto {
+    position: relative;
+    overflow: visible;
+}
+
+.Inicio-Decoracoes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ETIQUETA ACIMA DO TÍTULO */
+
+.Inicio-Etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    margin-bottom: 18px;
+    background: #C8DEBB;
+    color: #176B47;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   POST-IT
+========================================== */
+
+.Inicio-Postit {
+    position: absolute;
+    top: -55px;
+    left: -30px;
+    width: 145px;
+    padding: 18px 12px;
+    background: #FCE9A5;
+    color: #176B47;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+    transform: rotate(-9deg);
+    box-shadow: 3px 6px 12px #15302920;
+}
+
+.Inicio-Postit::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 60px;
+    height: 22px;
+    background: #FFFFFF80;
+    transform: translateX(-50%) rotate(5deg);
+}
+
+.Inicio-Postit span {
+    display: block;
+    font-size: 24px;
+    text-align: right;
+    line-height: 1;
+}
+
+/* ==========================================
+   CARIMBO ARTÍSTICO
+========================================== */
+
+.Inicio-Carimbo {
+    position: absolute;
+    bottom: -45px;
+    right: -35px;
+
+    width: 140px;
+    height: 140px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 12px;
+    background: #FCFDF7;
+    color: #176B47;
+
+    border: 2px solid #176B47;
+    border-radius: 50%;
+
+    text-align: center;
+    transform: rotate(12deg);
+    box-shadow: 3px 5px 12px #15302915;
+}
+
+/* Contorno interno tracejado */
+
+.Inicio-Carimbo::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed #176B47;
+    border-radius: 50%;
+}
+
+/* Texto do slogan */
+
+#Inicio-Texto .Inicio-Carimbo span {
+    display: block;
+    position: static;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.4;
+
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Estrela central */
+
+#Inicio-Texto .Inicio-Carimbo strong {
+    display: block;
+    position: static;
+
+    margin: 0;
+    padding: 0;
+
+    font-size: 52px;
+    line-height: 1;
+    color: #176B47;
+}
+
+/* Evita interferências do CSS do título */
+
+#Inicio-Texto .Inicio-Carimbo strong::before,
+#Inicio-Texto .Inicio-Carimbo strong::after {
+    content: none;
+}
+
+/* ==========================================
+   CARTELA DE CORES
+========================================== */
+
+.Inicio-Cartela {
+    position: absolute;
+    bottom: -75px;
+    left: 42%;
+    padding: 12px 15px;
+    background: #FFFDF6;
+    border: 1px solid #DDE5D8;
+    border-radius: 5px;
+    transform: translateX(-50%) rotate(-6deg);
+    box-shadow: 3px 5px 12px #15302920;
+    text-align: center;
+}
+
+.Cartela-Cores {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.Cartela-Cores span {
+    display: block;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+}
+
+.Inicio-Cartela small {
+    color: #176B47;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   PALETA DE TINTAS
+========================================== */
+
+.Inicio-Paleta {
+    position: absolute;
+    bottom: -65px;
+    left: -40px;
+    width: 125px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(3px 6px 5px #15302920);
+    animation: InicioPaletaFlutuar 6s ease-in-out infinite;
+}
+
+@keyframes InicioPaletaFlutuar {
+    0%, 100% {
+        transform: translateY(0) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(-10deg);
+    }
+}
+
+/* ==========================================
+   ÍCONE DE LÁPIS
+========================================== */
+
+.Inicio-Lapis {
+    position: absolute;
+    top: -55px;
+    right: 30%;
+    font-size: 38px;
+    color: #176B47;
+    transform: rotate(-25deg);
+}
+
+/* ==========================================
+   DESENHOS SVG
+========================================== */
+
+.Inicio-Rabisco {
+    position: absolute;
+    top: -70px;
+    right: -35px;
+    width: 95px;
+    height: auto;
+    color: #176B47;
+    opacity: 0.8;
+    transform: rotate(15deg);
+}
+
+.Inicio-Coracao {
+    position: absolute;
+    bottom: -45px;
+    left: 22%;
+    width: 40px;
+    height: auto;
+    color: #176B47;
+    transform: rotate(-15deg);
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 1024px) {
+
+    #Inicio-Texto {
+        margin-top: 30px;
+        margin-bottom: 55px;
+    }
+
+    .Inicio-Postit {
+        width: 115px;
+        font-size: 13px;
+        top: -45px;
+        left: -15px;
+    }
+
+    .Inicio-Carimbo {
+        width: 85px;
+        height: 85px;
+        right: -15px;
+        bottom: -30px;
+    }
+
+    .Inicio-Carimbo strong {
+        font-size: 27px;
+    }
+
+    .Inicio-Carimbo span {
+        font-size: 6px;
+    }
+
+    .Inicio-Paleta {
+        width: 95px;
+        bottom: -40px;
+        left: -20px;
+    }
+
+    .Inicio-Cartela {
+        bottom: -55px;
+    }
+
+    .Inicio-Rabisco {
+        width: 65px;
+        right: -15px;
+        top: -45px;
+    }
+
+    .Inicio-Lapis {
+        font-size: 28px;
+        top: -35px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    #Inicio-Texto {
+        margin-top: 15px;
+        margin-bottom: 40px;
+    }
+
+    .Inicio-Postit,
+    .Inicio-Carimbo,
+    .Inicio-Paleta,
+    .Inicio-Rabisco,
+    .Inicio-Lapis,
+    .Inicio-Coracao {
+        display: none;
+    }
+
+    .Inicio-Cartela {
+        bottom: -45px;
+        left: 50%;
+        padding: 8px 12px;
+    }
+
+    .Cartela-Cores span {
+        width: 13px;
+        height: 13px;
+    }
+
+    .Inicio-Decoracoes .Brilho {
+        display: none;
+    }
+
+    .Inicio-Etiqueta {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .Inicio-Paleta {
+        animation: none;
+    }
+}
+
+/* ==========================================
+                  FEEDBACKS
+========================================== */
+
+#Feedbacks {
+    position: relative;
+    width: 100%;
+    padding: 60px 10%;
+    scroll-margin-top: 80px;
+    overflow: hidden;
+}
+
+/* APRESENTAÇÃO DA SEÇÃO */
+
+.Feedbacks-Apresentacao {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.Feedbacks-Apresentacao small {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #FCE9A5;
+    color: var(--verde-principal);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.Feedbacks-Apresentacao h2 {
+    font-size: clamp(26px, 3.5vw, 44px);
+    color: var(--verde-escuro);
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.Feedbacks-Apresentacao h2 strong {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    color: var(--verde-principal);
+}
+
+.Feedbacks-Apresentacao h2 strong::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: -3%;
+    width: 106%;
+    height: 8px;
+    background-color: var(--amarelo);
+    border-radius: 45% 15% 35% 20%;
+    transform: rotate(-3deg);
+    z-index: -1;
+}
+
+.Feedbacks-Apresentacao p {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-secundario);
+}
+
+
+/* ORGANIZAÇÃO DOS CARDS */
+
+#Feedbacks-Cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 24px;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+
+/* CARDS DE FEEDBACK */
+
+.Feedback-Card {
+    --feedback-cor: var(--verde-claro);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: 20px 24px;
+
+    background-color: var(--papel-frente);
+
+    border: 1px solid var(--papel-borda);
+    border-bottom: 4px solid var(--feedback-cor);
+    border-radius: 8px 30px 8px 8px;
+
+    box-shadow: 0 8px 20px #15302915;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.Feedback-Card:hover {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 0 14px 25px #15302925;
+}
+
+
+/* CORES INDIVIDUAIS */
+
+.Feedback-Card:nth-child(1) {
+    --feedback-cor: var(--verde-claro);
+}
+
+.Feedback-Card:nth-child(2) {
+    --feedback-cor: var(--lilas);
+}
+
+.Feedback-Card:nth-child(3) {
+    --feedback-cor: var(--laranja);
+}
+
+.Feedback-Card:nth-child(4) {
+    --feedback-cor: var(--azul);
+}
+
+
+/* FITAS REUTILIZÁVEIS */
+
+.Feedback-Card .Fita {
+    width: 95px;
+    height: 28px;
+    top: -14px;
+}
+
+.Feedback-Card:nth-child(even) .Fita {
+    transform: translateX(-50%) rotate(5deg);
+}
+
+
+/* ==========================================
+             OBRA RELACIONADA
+========================================== */
+
+.Feedback-Obra {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+
+    border-bottom: 1px solid var(--papel-borda);
+}
+
+.Feedback-Obra img {
+    display: block;
+
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 5px 18px 5px 5px;
+
+    box-shadow: 0 4px 10px #15302920;
+
+    transition: transform 0.3s ease;
+}
+
+.Feedback-Obra img:hover {
+    transform: rotate(-4deg) scale(1.08);
+}
+
+.Feedback-Obra h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--verde-principal);
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.Feedback-Obra p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--texto-secundario);
+}
+
+
+/* ASPAS DECORATIVAS */
+
+.Feedback-Aspas {
+    font-size: 32px;
+    line-height: 1;
+    color: var(--feedback-cor);
+    margin-bottom: 5px;
+}
+
+
+/* TEXTO DO DEPOIMENTO */
+
+.Feedback-Card blockquote {
+    flex: 1;
+
+    margin: 0 0 14px;
+
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: var(--verde-escuro);
+    overflow-wrap: anywhere;
+}
+
+
+/* IDENTIFICAÇÃO DO CLIENTE */
+
+.Feedback-Cliente {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--papel-borda);
+}
+
+.Feedback-Avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background-color: var(--feedback-cor);
+
+    color: var(--verde-escuro);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.Feedback-Cliente h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--verde-escuro);
+}
+
+
+/* CENTRALIZA O ÚLTIMO CARD ÍMPAR */
+
+@media (min-width: 701px) {
+
+    #Feedbacks-Cards > .Feedback-Card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc((100% - 24px) / 2);
+        justify-self: center;
+    }
+
+}
+
+
+/* ==========================================
+                 TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    #Feedbacks {
+        padding: 50px 6%;
+    }
+
+    .Feedback-Card {
+        padding: 18px;
+    }
+
+    .Feedback-Obra img {
+        width: 95px;
+        height: 95px;
+    }
+
+}
+
+
+/* ==========================================
+                 CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    #Feedbacks {
+        padding: 40px 6%;
+    }
+
+    #Feedbacks-Cards {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        gap: 25px;
+    }
+
+    #Feedbacks > .Brilho {
+        display: none;
+    }
+
+    .Feedbacks-Apresentacao {
+        margin-bottom: 30px;
+    }
+
+    .Feedbacks-Apresentacao small {
+        font-size: 10px;
+    }
+
+    .Feedback-Card {
+        padding: 16px;
+    }
+
+    .Feedback-Obra {
+        gap: 12px;
+    }
+
+    .Feedback-Obra img {
+        width: 85px;
+        height: 85px;
+    }
+
+    .Feedback-Obra h3 {
+        font-size: 14px;
+    }
+
+    .Feedback-Card blockquote {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .Feedback-Aspas {
+        font-size: 28px;
+    }
+
+    .Feedback-Avatar {
+        width: 30px;
+        height: 30px;
+    }
+
+    .Feedback-Cliente h3 {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+                 ALTO CONTRASTE
+========================================== */
+
+body.alto-contraste .Feedback-Card {
+    background-color: #000000;
+    border: 2px solid #FFFFFF;
+}
+
+body.alto-contraste #Feedbacks h2,
+body.alto-contraste #Feedbacks h2 strong,
+body.alto-contraste #Feedbacks h3,
+body.alto-contraste #Feedbacks p,
+body.alto-contraste #Feedbacks blockquote {
+    color: #FFFFFF;
+}
+
+body.alto-contraste .Feedback-Aspas {
+    color: #FFFF00;
+}
+
+body.alto-contraste .Feedbacks-Apresentacao h2 strong::after {
+    display: none;
+}
+
+
+/* MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .Feedback-Card,
+    .Feedback-Obra img {
+        transition: none;
+    }
+
+    .Feedback-Card:hover,
+    .Feedback-Obra img:hover {
+        transform: none;
+    }
+
+    #Feedbacks .Brilho {
+        animation: none;
+    }
+
+}
+
+
+/* ==========================================
+                 ALTO CONTRASTE
+========================================== */
+
+body.alto-contraste .Feedback-Card {
+    background-color: #000000;
+    border: 2px solid #FFFFFF;
+}
+
+body.alto-contraste #Feedbacks h2,
+body.alto-contraste #Feedbacks h2 strong,
+body.alto-contraste #Feedbacks h3,
+body.alto-contraste #Feedbacks p,
+body.alto-contraste #Feedbacks blockquote {
+    color: #FFFFFF;
+}
+
+body.alto-contraste .Feedback-Aspas {
+    color: #FFFF00;
+}
+
+body.alto-contraste .Feedbacks-Apresentacao h2 strong::after {
+    display: none;
+}
+
+
+/* MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .Feedback-Card,
+    .Feedback-Obra img {
+        transition: none;
+    }
+
+    .Feedback-Card:hover,
+    .Feedback-Obra img:hover {
+        transform: none;
+    }
+
+    #Feedbacks .Brilho {
+        animation: none;
+    }
+}
+
+/* ==========================================
+          PAGINAÇÃO DO PORTFÓLIO
+========================================== */
+
+#Galeria-Menu .Obra-Oculta {
+    display: none !important;
+}
+
+#Galeria-Paginacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin: 45px auto 0;
+    text-align: center;
+}
+
+#Galeria-Contador {
+    font-size: 14px;
+    color: #64766F;
+}
+
+/* Barra de progresso */
+
+.Galeria-Progresso {
+    width: 200px;
+    height: 6px;
+    background-color: #DDE5D8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#Galeria-Progresso-Barra {
+    display: block;
+    width: 0;
+    height: 100%;
+    background-color: #176B47;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Botão ver mais */
+
+#Galeria-VerMais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px 30px;
+
+    background-color: #176B47;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                background-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#Galeria-VerMais:hover {
+    background-color: #104735;
+    transform: translateY(-3px);
+    box-shadow: 3px 4px 0 #F5C84C;
+}
+
+/* Botão ver menos */
+
+#Galeria-VerMenos {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 15px;
+    background: transparent;
+    border: none;
+
+    color: #176B47;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#Galeria-VerMenos:hover {
+    text-decoration: underline;
+}
+
+#Galeria-Paginacao[hidden],
+#Galeria-Paginacao button[hidden] {
+    display: none !important;
+}
+
+/* Acessibilidade */
+
+#Galeria-Paginacao button:focus-visible {
+    outline: 3px solid #F5C84C;
+    outline-offset: 4px;
+}
+
+body.alto-contraste #Galeria-Paginacao p,
+body.alto-contraste #Galeria-Paginacao button {
+    color: #FFFFFF;
+}
+
+body.alto-contraste #Galeria-VerMais {
+    background: #000000;
+    border: 2px solid #FFFFFF;
+}
+
+body.alto-contraste #Galeria-Progresso-Barra {
+    background-color: #FFFF00;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #Galeria-Paginacao * {
+        transition: none;
+    }
+
+    #Galeria-VerMais:hover {
+        transform: none;
+    }
+}
+
+/* Botão ver todas as obras */
+
+#Galeria-VerTodas {
+    padding: 5px 10px;
+    background: transparent;
+    border: none;
+    color: #176B47;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+#Galeria-VerTodas:hover {
+    color: #104735;
+}
+
+body.alto-contraste #Galeria-VerTodas {
+    color: #FFFFFF;
+}
+
+/* ==================================================
+   SOBRE - DECORAÇÕES ANIMADAS
+================================================== */
+
+.Sobre-Decoracoes {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 5;
+
+    background: transparent;
+}
+
+/* Brilho amarelo - superior direito */
+
+.Sobre-Brilho-1 {
+    top: -25px;
+    right: -22px;
+
+    --brilho-duracao: 5s;
+}
+
+/* Brilho lilás - lateral direita */
+
+.Sobre-Brilho-2 {
+    top: 20px;
+    right: -35px;
+
+    --brilho-atraso: 0.8s;
+    --brilho-duracao: 6s;
+}
+
+/* Brilho rosa - lateral esquerda */
+
+.Sobre-Brilho-3 {
+    top: 35%;
+    left: -28px;
+
+    --brilho-atraso: 1.2s;
+    --brilho-duracao: 5s;
+}
+
+/* Brilho verde - inferior esquerdo */
+
+.Sobre-Brilho-4 {
+    bottom: -20px;
+    left: 35px;
+
+    --brilho-atraso: 0.5s;
+    --brilho-duracao: 4s;
+}
+
+/* Brilho azul - parte inferior */
+
+.Sobre-Brilho-5 {
+    bottom: -30px;
+    right: 30%;
+
+    --brilho-atraso: 1.5s;
+    --brilho-duracao: 6s;
+}
+
+/* ==================================================
+   SETINHA DESENHADA À MÃO
+================================================== */
+
+.Sobre-Seta {
+    position: absolute;
+    top: 5%;
+    left: -135px;
+    width: 130px;
+    height: 100px;
+    overflow: visible;
+    transform: none;
+    pointer-events: none;
+}
+
+.Sobre-Seta path {
+    fill: none;
+    stroke: var(--verde-principal);
+    stroke-width: 2.5;
+    stroke-dasharray: 6 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.Sobre-Seta .Sobre-Seta-Ponta {
+    stroke-dasharray: none;
+}
+
+@media (max-width: 1024px) {
+    .Sobre-Seta {
+        display: none;
+    }
+}
+
+@keyframes Sobre-SetaAnimada {
+
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -40;
+    }
+
+}
+
+/* ==================================================
+   CORAÇÃO DECORATIVO
+================================================== */
+
+.Sobre-Coracao {
+    position: absolute;
+
+    bottom: 30px;
+    left: -30px;
+
+    font-size: 25px;
+    color: #F54B91;
+
+    animation: Sobre-CoracaoAnimado 4s ease-in-out infinite;
+}
+
+@keyframes Sobre-CoracaoAnimado {
+
+    0%, 100% {
+        transform: rotate(-15deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(-5deg) scale(1.15);
+    }
+
+}
+
+/* ==================================================
+   SOBRE - RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 768px) {
+
+    #Sobre-Carrossel {
+        border-width: 8px;
+    }
+
+    #Sobre-Pausar {
+        bottom: 8px;
+        left: 8px;
+    }
+
+    .Sobre-Seta,
+    .Sobre-Coracao,
+    .Sobre-Brilho-2,
+    .Sobre-Brilho-3 {
+        display: none;
+    }
+
+    .Sobre-Brilho-1 {
+        top: -20px;
+        right: -8px;
+
+        --brilho-tamanho: 25px;
+    }
+
+    .Sobre-Brilho-4 {
+        bottom: -15px;
+        left: 10px;
+    }
+
+    .Sobre-Brilho-5 {
+        bottom: -20px;
+        right: 35%;
+
+        --brilho-tamanho: 22px;
+    }
+
+}
+/* ==================================================
+   CONFIRMAÇÃO DE ORÇAMENTO
+================================================== */
+
+#Orcamento-Sucesso {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: calc(100% - 48px);
+    max-width: 420px;
+    max-height: 85dvh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 30px 25px;
+    background: #FCFDF7;
+    color: #153029;
+    border: 1px solid #C9DCC2;
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow:
+        5px 5px 0 #81B65B,
+        -5px -5px 0 #B591DB,
+        0 15px 50px #00000030;
+}
+
+#Orcamento-Sucesso::backdrop {
+    background: #15302990;
+    backdrop-filter: blur(4px);
+}
+
+.Sucesso-Icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #E4EFDB;
+    color: #176B47;
+    font-size: 38px;
+}
+
+#Orcamento-Sucesso h2 {
+    font-size: 27px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+    color: #153029;
+}
+
+.Sucesso-Frase {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #176B47;
+    margin-bottom: 15px;
+}
+
+.Sucesso-Descricao {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #60716B;
+    margin-bottom: 20px;
+}
+
+.Sucesso-Aviso {
+    padding-top: 15px;
+    border-top: 1px solid #C9DCC2;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #60716B;
+}
+
+#Sucesso-Fechar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 30px;
+    background: #176B47;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#Sucesso-Fechar:hover {
+    background: #153029;
+}
+
+#Sucesso-Fechar:focus-visible {
+    outline: 3px solid #176B47;
+    outline-offset: 4px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    #Orcamento-Sucesso {
+        max-width: 340px;
+        padding: 24px 18px;
+    }
+
+    #Orcamento-Sucesso h2 {
+        font-size: 23px;
+    }
+
+    .Sucesso-Icone {
+        width: 55px;
+        height: 55px;
+        font-size: 30px;
+        margin-bottom: 14px;
+    }
+
+    .Sucesso-Frase {
+        font-size: 15px;
+    }
+
+    .Sucesso-Descricao {
+        font-size: 14px;
+    }
+}
+
+/* ALTO CONTRASTE */
+
+body.alto-contraste #Orcamento-Sucesso {
+    background: #000000;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    box-shadow: none;
+}
+
+body.alto-contraste #Orcamento-Sucesso h2,
+body.alto-contraste #Orcamento-Sucesso p {
+    color: #FFFFFF;
+}
+
+body.alto-contraste .Sucesso-Icone,
+body.alto-contraste #Sucesso-Fechar {
+    background: #FFFFFF;
+    color: #000000;
+}
